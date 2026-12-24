@@ -36,7 +36,7 @@ const { watches } = defineProps<{ watches: ProductSummary[] }>()
       />
       <p class="px-gutter pb-5">
         <span class="underline-offset-6 group-hover:underline">{{ watch.colour }}</span>
-        <span class="block tabular-nums">{{ watch.inStock ? formatMoney(watch.price, watch.currency) : 'Sold out' }}</span>
+        <span class="block">{{ watch.inStock ? formatMoney(watch.price, watch.currency) : 'Sold out' }}</span>
       </p>
     </NuxtLink>
   </section>

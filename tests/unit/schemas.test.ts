@@ -13,7 +13,8 @@ const checkout = {
   recipient: 'Ada Obi',
   phone: '+234 800 000 0000',
   line1: '1 Marina Road',
-  city: 'Lagos'
+  city: 'Lagos',
+  region: 'Lagos'
 }
 const failingFields = (changes: object) =>
   checkoutSchema.safeParse({ ...checkout, ...changes }).error?.issues.map(issue => issue.path[0]) ?? []
@@ -42,7 +43,14 @@ describe('bag limits', () => {
 describe('checkout form', () => {
   it('accepts a complete order', () => expect(failingFields({})).toEqual([]))
 
-  it('refuses a country outside the delivery zone', () => expect(failingFields({ country: 'GB' })).toEqual(['country']))
+  it('refuses a country outside the delivery zone', () => expect(failingFields({ country: 'GB' })).toContain('country'))
+
+  it('needs the address parts each country uses', () => {
+    expect(failingFields({ region: '' })).toEqual(['region'])
+    expect(failingFields({ zone: 'uk', country: 'GB', region: '' })).toEqual(['postcode'])
+    expect(failingFields({ zone: 'uk', country: 'GB', region: '', postcode: 'SE15 5BS' })).toEqual([])
+    expect(failingFields({ zone: 'northAmerica', country: 'US', region: '' })).toEqual(['region', 'postcode'])
+  })
 
   it.each([
     ['email', 'ada'], ['phone', 'call me'], ['recipient', '   '], ['line1', ''], ['city', ''], ['giftNote', 'a'.repeat(241)]

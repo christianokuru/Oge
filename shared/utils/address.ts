@@ -14,3 +14,12 @@ const FORMATS: Record<string, AddressFormat> = {
 export const addressFormat = (country: string): AddressFormat => country ? FORMATS[country] ?? { postcode: 'Postcode' } : {}
 
 export const countryName = (country: string) => new Intl.DisplayNames('en-GB', { type: 'region' }).of(country) ?? country
+
+/** Address parts this country needs that are still empty, with what people there call them. */
+export function missingAddressParts(address: { country?: string, region?: string, postcode?: string }) {
+  const { region, postcode } = addressFormat(address.country ?? '')
+  return [
+    ...(region && !address.region?.trim() ? [{ name: 'region', label: region }] : []),
+    ...(postcode && !address.postcode?.trim() ? [{ name: 'postcode', label: postcode }] : [])
+  ].map(({ name, label }) => ({ name, message: `${label} is needed for delivery` }))
+}

@@ -55,7 +55,8 @@ export default defineNuxtConfig({
       siteUrl: 'http://localhost:3000',
       // While false: a preview notice shows, checkout is off and search engines are kept out.
       storeOpen: false,
-      whatsapp: ''
+      whatsapp: '',
+      supportEmail: ''
     }
   },
 

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { missingAddressParts } from '../utils/address'
 import { DELIVERY_ZONES, ENGRAVING_PATTERN, STORE, ZONE_KEYS } from '../utils/store'
 
 const text = (max: number) => z.string().trim().max(max)
@@ -36,7 +37,11 @@ export const checkoutSchema = quoteSchema.extend({
 }).refine(
   order => (DELIVERY_ZONES[order.zone].countries as readonly string[]).includes(order.country),
   { path: ['country'], message: 'Choose a country in this delivery area' }
-)
+).superRefine((order, context) => {
+  for (const { name, message } of missingAddressParts(order)) {
+    context.addIssue({ code: 'custom', path: [name], message })
+  }
+})
 
 export type QuoteInput = z.input<typeof quoteSchema>
 export type CheckoutInput = z.input<typeof checkoutSchema>

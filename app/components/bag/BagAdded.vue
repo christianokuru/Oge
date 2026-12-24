@@ -49,7 +49,7 @@ const strap = computed(() => {
           >
             Engraved “{{ engraving }}”
           </p>
-          <p class="mt-2 tabular-nums">
+          <p class="mt-2">
             {{ total }}
           </p>
         </div>
@@ -66,7 +66,7 @@ const strap = computed(() => {
         />
         <p class="flex-1 leading-snug">
           {{ strap.name }}
-          <span class="block tabular-nums">{{ formatMoney(strap.price, strap.currency) }}</span>
+          <span class="block">{{ formatMoney(strap.price, strap.currency) }}</span>
         </p>
         <BagAddStrap :strap="strap" />
       </div>

@@ -19,7 +19,7 @@ const blocked = computed(() => quote?.purchasable === false)
       >
       <span class="flex-1">Pack it in a gift box
         <span class="block text-sm text-mute">You can write a note at checkout.</span></span>
-      <span class="tabular-nums">{{ formatMoney(STORE.giftBoxPrice, STORE.currency) }}</span>
+      <span>{{ formatMoney(STORE.giftBoxPrice, STORE.currency) }}</span>
     </label>
 
     <div

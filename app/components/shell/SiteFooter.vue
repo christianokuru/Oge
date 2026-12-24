@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { whatsapp } = useRuntimeConfig().public
+const contact = useContact()
 </script>
 
 <template>
@@ -30,11 +30,11 @@ const { whatsapp } = useRuntimeConfig().public
               class="flex min-h-11 items-center underline-offset-4 hover:underline"
             >{{ link.label }}</NuxtLink>
           </li>
-          <li v-if="whatsapp">
+          <li v-if="contact">
             <a
-              :href="`https://wa.me/${whatsapp}`"
+              :href="contact.href"
               class="flex min-h-11 items-center underline-offset-4 hover:underline"
-            >WhatsApp us</a>
+            >{{ contact.label }}</a>
           </li>
         </ul>
       </nav>

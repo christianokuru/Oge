@@ -36,7 +36,7 @@ defineProps<{ straps: ProductSummary[] }>()
           </span>
           <span class="mt-3 flex justify-between gap-3">
             <span>{{ strap.name }}</span>
-            <span class="tabular-nums">{{ formatMoney(strap.price, strap.currency) }}</span>
+            <span>{{ formatMoney(strap.price, strap.currency) }}</span>
           </span>
         </NuxtLink>
         <BagAddStrap

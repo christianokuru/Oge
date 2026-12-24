@@ -23,4 +23,7 @@ export const DELIVERY_ZONES = {
 
 export type DeliveryZone = keyof typeof DELIVERY_ZONES
 
+/** Everything ships from Lagos, so other countries may charge import duty. */
+export const shipsWithinNigeria = (zone: DeliveryZone) => zone === 'lagos' || zone === 'nigeria'
+
 export const ZONE_KEYS = Object.keys(DELIVERY_ZONES) as [DeliveryZone, ...DeliveryZone[]]

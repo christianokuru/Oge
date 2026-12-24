@@ -33,7 +33,7 @@ const { straps } = defineProps<{ straps: ProductSummary[] }>()
             class="flex min-h-12 items-center justify-between gap-6 underline-offset-6 hover:underline"
           >
             {{ strap.name }}
-            <span class="tabular-nums">{{ strap.inStock ? formatMoney(strap.price, strap.currency) : 'Sold out' }}</span>
+            <span>{{ strap.inStock ? formatMoney(strap.price, strap.currency) : 'Sold out' }}</span>
           </NuxtLink>
         </li>
       </ul>

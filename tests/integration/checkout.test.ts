@@ -8,6 +8,7 @@ const bag = {
   giftBox: true,
   zone: 'lagos',
   country: 'NG',
+  region: 'Lagos',
   email: 'ada@example.com',
   recipient: 'Ada Obi',
   phone: '+234 800 000 0000',

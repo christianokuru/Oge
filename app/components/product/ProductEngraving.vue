@@ -35,7 +35,7 @@ async function focusWhenOpened() {
         @change="focusWhenOpened"
       >
       <span class="flex-1">Engrave the back</span>
-      <span class="tabular-nums">{{ formatMoney(STORE.engravingPrice, STORE.currency) }}</span>
+      <span>{{ formatMoney(STORE.engravingPrice, STORE.currency) }}</span>
     </label>
     <div
       v-if="wanted"
