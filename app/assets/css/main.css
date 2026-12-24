@@ -1,4 +1,4 @@
-@import "tailwindcss" theme(static);
+@import "tailwindcss";
 @import "@nuxt/ui";
 
 @font-face {
@@ -48,6 +48,7 @@
   --ui-text-muted: var(--color-mute);
   --ui-text-highlighted: var(--color-ink);
   --ui-bg: var(--color-paper);
+  --ui-error: var(--color-alert);
   --ui-border: var(--color-line);
   --ui-border-accented: var(--color-ink);
   --ui-container: 100%;

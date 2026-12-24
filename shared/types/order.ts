@@ -1,4 +1,4 @@
-import type { ProductImage } from './product'
+import type { ProductImage, ProductKind } from './product'
 
 export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'delivered' | 'refund_due' | 'refunded' | 'cancelled'
 
@@ -10,6 +10,7 @@ export interface BagLine {
 
 export interface PricedLine extends BagLine {
   productId: string
+  kind: ProductKind
   name: string
   colour: string
   image: ProductImage
@@ -40,6 +41,8 @@ export interface OrderItemView {
   name: string
   colour: string
   image: ProductImage
+  field: string
+  kind: ProductKind
   quantity: number
   unitPrice: number
   engraving: string | null
@@ -56,5 +59,18 @@ export interface OrderView extends Totals {
   deliveryEstimate: string
   giftNote: string | null
   trackingUrl: string | null
+  /** Already saved to someone's account. */
+  claimed: boolean
   items: OrderItemView[]
+}
+
+/** One row in the signed-in customer's order list. `token` opens the full order. */
+export interface AccountOrder {
+  token: string
+  number: string
+  status: OrderStatus
+  placedAt: string
+  total: number
+  currency: string
+  items: Pick<OrderItemView, 'name' | 'colour' | 'image' | 'field' | 'kind' | 'quantity'>[]
 }

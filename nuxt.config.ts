@@ -17,6 +17,11 @@ const securityHeaders = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 }
 
+// Public pages change only when the shop is edited. A new build must not reuse HTML that
+// points at the previous build's scripts, so the cache is grouped by build.
+const cachedPage = {
+  cache: { swr: true, maxAge: 300, staleMaxAge: 3600, group: `pages-${Date.now().toString(36)}` }
+}
 const privatePage = { headers: { 'Cache-Control': 'private, no-store' } }
 
 export default defineNuxtConfig({
@@ -38,7 +43,7 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/assets/css/main.css'],
-  ui: { colorMode: false, fonts: false },
+  ui: { colorMode: false, fonts: false, experimental: { componentDetection: true } },
 
   runtimeConfig: {
     stripeSecretKey: '',
@@ -68,7 +73,24 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'cloudflare_module',
-    cloudflare: { nodeCompat: true, deployConfig: false }
+    cloudflare: { nodeCompat: true, deployConfig: false },
+    // Optional C bindings that `pg` looks for. Workers use the plain JavaScript client.
+    alias: { 'pg-native': 'unenv/mock/empty' }
+  },
+
+  $production: {
+    routeRules: {
+      '/': cachedPage,
+      '/watches/**': cachedPage,
+      '/straps/**': cachedPage,
+      '/gifts': cachedPage,
+      '/about': cachedPage,
+      '/help/**': cachedPage,
+      '/legal/**': cachedPage
+    },
+    nitro: {
+      storage: { cache: { driver: 'cloudflare-kv-binding', binding: 'CACHE' } }
+    }
   },
 
   typescript: { strict: true, typeCheck: false },

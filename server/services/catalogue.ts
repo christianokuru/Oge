@@ -5,7 +5,7 @@ import type { Database } from '../utils/db'
 
 type ProductRow = typeof products.$inferSelect
 
-const LOW_STOCK = 3
+export const LOW_STOCK = 3
 
 export function toSummary(row: ProductRow): ProductSummary {
   const { id, slug, kind, family, name, colour, tagline, price, currency, field, fieldText } = row

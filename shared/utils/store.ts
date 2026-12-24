@@ -10,6 +10,9 @@ export const STORE = {
   warrantyYears: 2
 } as const
 
+/** Letters, digits and simple punctuation: what the engraver can cut. */
+export const ENGRAVING_PATTERN = /^[\p{L}\p{M}\p{N} .,:'’&·+\-/]*$/u
+
 export const DELIVERY_ZONES = {
   lagos: { label: 'Lagos', price: 800, estimate: '1 to 3 working days', countries: ['NG'] },
   nigeria: { label: 'Rest of Nigeria', price: 1500, estimate: '3 to 6 working days', countries: ['NG'] },
