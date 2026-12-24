@@ -5,7 +5,7 @@ defineProps<{ watch: ProductSummary }>()
 </script>
 
 <template>
-  <section class="grid bg-[#5A1620] text-paper lg:grid-cols-12 lg:items-end">
+  <section class="grid bg-[#BBCDCC] text-ink lg:grid-cols-12 lg:items-center">
     <ScenePhoto
       base="/images/editorial/still-pair"
       :widths="[640, 1280, 1920]"
@@ -13,8 +13,8 @@ defineProps<{ watch: ProductSummary }>()
       sizes="(min-width: 1024px) 66vw, 100vw"
       class="w-full lg:col-span-8"
     />
-    <div class="px-gutter pb-12 lg:col-span-4 lg:pb-16 lg:pl-0">
-      <h2 class="display -mt-[0.45em] text-title lg:-ml-[35%]">
+    <div class="px-gutter pt-4 pb-12 lg:col-span-4 lg:py-16 lg:pl-8">
+      <h2 class="display text-title">
         Two people, one date
       </h2>
       <p class="mt-8 max-w-md text-lg">

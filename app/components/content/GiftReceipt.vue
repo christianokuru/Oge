@@ -17,8 +17,8 @@ const steps = computed(() => [
     price: STORE.engravingPrice
   },
   {
-    title: 'Write the note',
-    text: `Up to ${STORE.giftNoteMaxLength} characters, at checkout. The note is free and the gift box is ${money(STORE.giftBoxPrice)}.`,
+    title: 'Box it',
+    text: 'A gift box with your note inside. The note is free, with or without the box, and you write it at checkout.',
     price: STORE.giftBoxPrice
   },
   {

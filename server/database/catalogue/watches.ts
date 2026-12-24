@@ -49,9 +49,9 @@ const FAMILIES: Family[] = [
       'Lug width': '18mm'
     },
     colours: [
-      { slug: 'balogun-danfo', colour: 'Danfo', tagline: 'Yellow with two black lines. You know the bus.', stock: 22, field: '#141412', fieldText: 'paper', strap: 'Black canvas' },
+      { slug: 'balogun-danfo', colour: 'Danfo', tagline: 'Yellow dial, striped strap. You know the bus.', stock: 22, field: '#141412', fieldText: 'paper', strap: 'Black canvas, yellow stripes' },
       { slug: 'balogun-indigo', colour: 'Indigo', tagline: 'The blue of a well-used adire pot.', stock: 17, field: '#F5BD1F', fieldText: 'ink', strap: 'Indigo canvas' },
-      { slug: 'balogun-chalk', colour: 'Chalk', tagline: 'Black on white. Nothing to work out.', stock: 0, field: '#E4523B', fieldText: 'ink', strap: 'Black leather' }
+      { slug: 'balogun-chalk', colour: 'Chalk', tagline: 'Black on white. Nothing to work out.', stock: 0, field: '#E4523B', fieldText: 'ink', strap: 'Cream canvas' }
     ]
   },
   {
@@ -67,9 +67,9 @@ const FAMILIES: Family[] = [
       'Lug width': '18mm'
     },
     colours: [
-      { slug: 'marina-laterite', colour: 'Laterite', tagline: 'The red of the road after rain.', stock: 12, field: '#BFD3DC', fieldText: 'ink', strap: 'Tan leather' },
+      { slug: 'marina-laterite', colour: 'Laterite', tagline: 'The red of the road after rain.', stock: 12, field: '#BFD3DC', fieldText: 'ink', strap: 'Dark brown leather' },
       { slug: 'marina-lagoon', colour: 'Lagoon', tagline: 'A blue-green that changes with the light.', stock: 3, field: '#F0A58F', fieldText: 'ink', strap: 'Black leather' },
-      { slug: 'marina-salt', colour: 'Salt', tagline: 'Pale silver. Goes with everything you own.', stock: 18, field: '#1F4E52', fieldText: 'paper', strap: 'Black leather' }
+      { slug: 'marina-salt', colour: 'Salt', tagline: 'Pale silver. Goes with everything you own.', stock: 18, field: '#1F4E52', fieldText: 'paper', strap: 'Tan leather' }
     ]
   },
   {
@@ -86,7 +86,7 @@ const FAMILIES: Family[] = [
     },
     colours: [
       { slug: 'broad-street-oxblood', colour: 'Oxblood', tagline: 'Dark red, gold edge. Dressed for it.', stock: 11, field: '#E9B7C0', fieldText: 'ink', strap: 'Oxblood leather' },
-      { slug: 'broad-street-ivory', colour: 'Ivory', tagline: 'Warm ivory, gold edge. Quietly pleased.', stock: 8, field: '#5A1620', fieldText: 'paper', strap: 'Black leather' }
+      { slug: 'broad-street-ivory', colour: 'Ivory', tagline: 'Warm ivory, gold edge. Quietly pleased.', stock: 8, field: '#5A1620', fieldText: 'paper', strap: 'Tan leather' }
     ]
   }
 ]

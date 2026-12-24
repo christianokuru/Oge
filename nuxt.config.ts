@@ -22,7 +22,13 @@ export default defineNuxtConfig({
       '/help/**': cachedPage,
       '/legal/**': cachedPage
     },
-    nitro: {
+    hooks: {
+    // Links fetch their page as they come into view. Fetching every page up front wastes people's data.
+    'build:manifest': (manifest) => {
+      for (const file of Object.values(manifest)) file.prefetch = false
+    }
+  },
+  nitro: {
       storage: { cache: { driver: 'cloudflare-kv-binding', binding: 'CACHE' } }
     }
   },

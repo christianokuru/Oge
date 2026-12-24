@@ -1,0 +1,39 @@
+# Product renders
+
+Every watch image on the site is modelled in Python and rendered with Blender Cycles. There are no .blend files: `oge_render/catalogue.py` holds the range as data and the rest builds it.
+
+## Set up
+
+Work outside the repo. PNGs and fonts go in the work folder, never in git.
+
+```sh
+export OGE_RENDER_WORK=~/oge-render
+uv venv --python 3.13 $OGE_RENDER_WORK/.venv
+uv pip install --python $OGE_RENDER_WORK/.venv/bin/python bpy pillow fonttools
+$OGE_RENDER_WORK/.venv/bin/python fetch_fonts.py $OGE_RENDER_WORK/fonts
+```
+
+## Render
+
+```sh
+python render.py --slug marina-salt --shot front --width 480 --samples 24   # quick look, seconds
+python render.py                                                            # everything, a couple of hours on 4 cores
+python render_scenes.py                                                     # editorial stills
+python export.py                                                            # PNG to WebP, into public/images
+python og.py                                                                # social card, after the fronts exist
+```
+
+`back-blank` renders only the patch under the engraving, so render `back` at the same width first.
+
+## Where to change things
+
+| File | Holds |
+| --- | --- |
+| `catalogue.py` | Sizes, colours, straps for each watch |
+| `cases.py`, `dials.py`, `hands.py` | The watch head |
+| `straps.py`, `skins.py`, `hardware.py` | Leather, canvas, bracelet, buckle |
+| `materials.py` | Metals, dial finishes, print, crystal |
+| `studio.py`, `framing.py` | Lights, shadow floor, camera |
+| `shots.py`, `scenes.py` | Product shots, still lifes |
+
+Units are millimetres. The dial sits at z = 0 and faces up.

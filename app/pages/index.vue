@@ -6,8 +6,8 @@ const all = products.value
 const family = (name: string) => all.filter(product => product.family === name)
 const bySlug = (slug: string) => all.find(product => product.slug === slug)
 
-const giftWatch = bySlug('broad-street-oxblood')
-const engravedWatch = bySlug('marina-salt')
+const giftWatch = bySlug('marina-salt')
+const engravedWatch = bySlug('marina-lagoon')
 
 useSeoMeta({
   title: 'Watches from Lagos',

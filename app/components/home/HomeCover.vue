@@ -3,6 +3,9 @@ import type { ProductSummary } from '#shared/types/product'
 
 const { watches } = defineProps<{ watches: ProductSummary[] }>()
 const watch = ref(watches[0]!)
+
+/** Phones ask for a little less than their screens could show. It looks the same and halves the wait. */
+const sizes = '(min-width: 768px) 50rem, 75vw'
 </script>
 
 <template>
@@ -16,7 +19,7 @@ const watch = ref(watches[0]!)
       </h1>
       <ProductImage
         :image="watch.image"
-        sizes="(min-width: 768px) 50rem, 110vw"
+        :sizes="sizes"
         priority
         class="cover-watch absolute top-1/2 left-[64%] h-[106%] max-h-[140vw] w-auto max-w-none -translate-1/2 landscape:left-[52%] landscape:h-[118%]"
       />

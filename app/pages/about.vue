@@ -27,6 +27,8 @@ useSeoMeta({
     </header>
 
     <ContentPlaceStory
+      id="places"
+      class="scroll-mt-15"
       place="Marina"
       photo="marina"
       alt="Ships on the water beside the Marina road, Lagos Island"

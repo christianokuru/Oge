@@ -9,6 +9,13 @@ const { image, sizes = '100vw', priority = false } = defineProps<{
 }>()
 
 const srcset = computed(() => PHOTO_WIDTHS.map(width => `${image.base}-${width}.webp ${width}w`).join(', '))
+
+// Without this, the photo queues behind the scripts and shows seconds later on slow data.
+if (priority) {
+  useHead({
+    link: [{ rel: 'preload', as: 'image', imagesrcset: srcset, imagesizes: sizes, fetchpriority: 'high', tagPriority: 'critical' }]
+  })
+}
 </script>
 
 <template>

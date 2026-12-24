@@ -14,5 +14,6 @@ export const HELP_LINKS = [
 
 export const LEGAL_LINKS = [
   { label: 'Privacy', to: '/legal/privacy' },
-  { label: 'Terms', to: '/legal/terms' }
+  { label: 'Terms', to: '/legal/terms' },
+  { label: 'Photo credits', to: '/about#places' }
 ]

@@ -18,7 +18,7 @@ const { label, price, estimate } = DELIVERY_ZONES.lagos
       v-if="watch"
       :image="watch.image"
       priority
-      sizes="(min-width: 768px) 60vw, 90vw"
+      sizes="(min-width: 768px) 60vw, 75vw"
       class="absolute -right-[14%] -top-[4vw] w-[90%] max-w-none md:right-[24%] md:w-[52vw] lg:-top-[5vw] lg:right-[13%] lg:w-[60vw]"
     />
     <div class="relative mt-[36vw] max-w-sm md:absolute md:right-gutter md:bottom-14 md:mt-0 md:max-w-56 lg:max-w-60">
