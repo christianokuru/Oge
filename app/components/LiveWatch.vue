@@ -5,9 +5,8 @@ const { image } = defineProps<{ image: ProductImage, sizes?: string }>()
 
 /** Seconds each hand takes to go round once. */
 const HANDS = { hour: 43_200, minute: 3_600, second: 60 }
-/** 10:08:36, the time in our photos. Shown until the visitor's own clock is known. */
+/** 10:08:36, the time in our photos. Seen only if scripts are off. */
 const PHOTO_TIME = 36_516
-const SETTING_MS = 1_400
 
 const time = ref(PHOTO_TIME)
 /** Hands count their laps from here, so passing 12 never spins them backwards. */
@@ -24,20 +23,34 @@ function angle(lap: number) {
 }
 
 /** The visitor's device knows its own time zone. */
-function localSeconds(ms: number) {
-  return Math.floor(ms / 1000) - new Date(ms).getTimezoneOffset() * 60
+function localSeconds() {
+  const now = new Date()
+  return Math.floor(now.getTime() / 1000) - now.getTimezoneOffset() * 60
+}
+
+// The app can take many seconds to load on slow data, and a wrong time looks broken. This runs
+// with the page itself and keeps time until the app takes over.
+if (import.meta.server) {
+  useHead({
+    script: [{
+      tagPosition: 'bodyClose',
+      innerHTML: `(()=>{const h=document.querySelectorAll('.hand'),t=()=>{const d=new Date,s=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();[${Object.values(HANDS)}].forEach((l,i)=>{if(h[i])h[i].style.rotate=s%l/l*360+'deg'})};t();window.earlyClock=setInterval(t,1000)})()`
+    }]
+  })
 }
 
 let timer: ReturnType<typeof setTimeout>
 function tick() {
-  ticking.value = true
-  time.value = localSeconds(Date.now())
+  time.value = localSeconds()
   timer = setTimeout(tick, 1000 - Date.now() % 1000)
 }
 
 onMounted(() => {
-  time.value = setAt.value = localSeconds(Date.now() + SETTING_MS)
-  timer = setTimeout(tick, SETTING_MS)
+  clearInterval((window as { earlyClock?: number }).earlyClock)
+  setAt.value = localSeconds()
+  tick()
+  // The first position is set at once. Only the steps after it move.
+  requestAnimationFrame(() => ticking.value = true)
 })
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
@@ -91,15 +104,10 @@ onBeforeUnmount(() => clearTimeout(timer))
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: rotate 1.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* A quartz movement steps, and its hands shiver as they land. */
 .ticks {
   transition: rotate 160ms cubic-bezier(0.3, 2.2, 0.6, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hand:last-child { display: none; }
 }
 </style>

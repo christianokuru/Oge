@@ -78,7 +78,7 @@ def slim(spec, radius):
     turn([ridged("hour hand", hour, metal)], at["hour"], 0.75)
     turn([ridged("minute hand", minute, metal)], at["minute"], 1.1)
     turn(
-        needle(radius * 0.93, 4.2, polished(spec["hands"]) if spec["second"] is None else paint(spec["second"], 0.35)),
+        needle(radius * 0.93, 4.2, polished(spec["hands"]) if spec["second"] is None else paint(spec["second"], 0.35), 0.18),
         at["second"],
         1.45,
     )
