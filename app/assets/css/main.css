@@ -1,0 +1,95 @@
+@import "tailwindcss" theme(static);
+@import "@nuxt/ui";
+
+@font-face {
+  font-family: "Imbue";
+  src: url("/fonts/imbue.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@theme static {
+  --font-display: "Imbue", "Bodoni 72", "Didot", "Times New Roman", serif;
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #11110f;
+  --color-mute: #5c5c57;
+  --color-line: #d8d8d3;
+  --color-wash: #f1f1ee;
+  --color-alert: #b3261e;
+  --color-good: #1d6b43;
+
+  /* Display sizes scale with the viewport so headlines stay large on phones. */
+  --text-hero: clamp(5.5rem, 27vw, 21rem);
+  --text-hero--line-height: 0.78;
+  --text-title: clamp(3.5rem, 13vw, 8.5rem);
+  --text-title--line-height: 0.86;
+  --text-heading: clamp(2.5rem, 8vw, 4.5rem);
+  --text-heading--line-height: 0.92;
+  --text-subhead: clamp(1.75rem, 5vw, 2.25rem);
+  --text-subhead--line-height: 1;
+
+  --spacing-gutter: clamp(1rem, 4vw, 3.5rem);
+  --spacing-section: clamp(4.5rem, 12vw, 10rem);
+}
+
+:root {
+  --ui-radius: 0;
+  --ui-primary: var(--color-ink);
+  --ui-text: var(--color-ink);
+  --ui-text-muted: var(--color-mute);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-bg: var(--color-paper);
+  --ui-border: var(--color-line);
+  --ui-border-accented: var(--color-ink);
+  --ui-container: 100%;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

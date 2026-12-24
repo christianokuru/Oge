@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - workerd
+  - '@tailwindcss/oxide'
+  - '@parcel/watcher'
+  - unrs-resolver
+  - vue-demi

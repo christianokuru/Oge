@@ -1,67 +1,83 @@
-# Ogè design direction (draft)
+# Ogè design direction
 
-Not approved yet. Change anything here before UI work starts.
+Version 2. Replaces the cream, clay and Fraunces draft, which looked like every other template.
+
+## Idea: the page wears the watch
+
+Ogè reads like a fashion magazine: white paper, black ink, very large type. The only colour comes from the watches. Every watch owns a **field**, a flat colour chosen against its dial, and that field takes over wherever the watch appears.
 
 ## Who buys
 
-- Lagos professionals, 24 to 40, buying a watch for themselves
-- People buying a gift: birthdays, weddings, graduations
-- Nigerians abroad buying for family at home
-
-## Personality
-
-Confident, warm and precise. Nigerian without cliché: no flag colours, no generic "African print" backgrounds.
-
-## Palette
-
-| Token | Hex | Use |
-| --- | --- | --- |
-| `ink` | `#14110F` | Text, dark sections |
-| `bone` | `#F5F0E6` | Page background |
-| `clay` | `#9C3F1E` | Primary actions |
-| `brass` | `#B98B3E` | Dial details and rules; never body text on `bone` |
-| `palm` | `#24452F` | Success, in stock |
-
-Check every text pairing against WCAG AA when the tokens are built.
+- Nigerians abroad, buying for themselves or sending a gift home
+- Design-led buyers anywhere who want a watch with a point of view
+- Gift buyers: weddings, graduations, birthdays
 
 ## Type
 
-- Headings: **Fraunces**
-- Body and UI: **Instrument Sans**, 16px minimum
-- Prices and specs: tabular figures
+- Display: **Imbue**, a condensed high-contrast serif. Set huge and tight. Its narrow width keeps headlines large at 360px.
+- Everything else: **Schibsted Grotesk**, drawn for newspapers. 16px minimum.
+- Prices and specs use tabular figures.
+- Sentence case everywhere. No small uppercase labels above headings.
 
-Confirm both fonts render `₦ è ẹ ọ ṣ` correctly before committing to them.
+## Colour
 
-## Memorable element
+Tokens live in `app/assets/css/main.css`.
 
-**The hour marker.** A thin arc with one tick, taken from a watch dial. It marks the active nav item, the gallery position and checkout progress. Use it nowhere else.
+| Token | Hex | Use |
+| --- | --- | --- |
+| `paper` | `#FFFFFF` | Page |
+| `ink` | `#11110F` | Text, buttons |
+| `mute` | `#5C5C57` | Secondary text |
+| `line` | `#D8D8D3` | Rules, borders |
+| `wash` | `#F1F1EE` | Quiet panels, strap fields |
+| `alert` | `#B3261E` | Errors |
+| `good` | `#1D6B43` | In stock, success |
+
+### Range and fields
+
+| Slug | Case | Dial | Field | Text on field |
+| --- | --- | --- | --- | --- |
+| `marina-laterite` | steel | `#A63D22` | `#BFD3DC` | ink |
+| `marina-lagoon` | steel | `#1F5A5E` | `#F0A58F` | ink |
+| `marina-salt` | steel | `#E9EAE6` | `#1F4E52` | paper |
+| `third-mainland-night` | steel | `#141414` | `#C9CED1` | ink |
+| `third-mainland-palm` | steel | `#1F4A33` | `#C8D06B` | ink |
+| `balogun-danfo` | black steel | `#F2B705` | `#141412` | paper |
+| `balogun-indigo` | steel | `#23306B` | `#F5BD1F` | ink |
+| `balogun-chalk` | steel | `#F4F4F0` | `#E4523B` | ink |
+| `broad-street-oxblood` | gold tone | `#5A1620` | `#E9B7C0` | ink |
+| `broad-street-ivory` | gold tone | `#EFE9DA` | `#5A1620` | paper |
 
 ## Layout
 
-- Design at 360px first, then 768px and 1280px
-- Small radii (2 to 4px), generous space, left-aligned text
+- Design at 360px, then 768px and 1280px
+- Square corners. Rules and space separate things, not cards and shadows.
+- Watches break out of their boxes and overlap type
+- Asymmetric grids; never three identical columns of icon, title and text
 - Tap targets of at least 44px
 
-## Photography
+## Signature
 
-- One consistent light direction and a plain, warm background
-- Every watch: dial, side, clasp, on a wrist, and one image showing scale
-- On-wrist shots on a range of Nigerian skin tones
+The **minute track**: a row of fine ticks with every fifth one longer, as printed on a dial. Used for gallery position and checkout progress only.
+
+## Motion
+
+One entrance on the home hero. Otherwise only feedback on a user's action. Respect reduced motion.
+
+## References (Dribbble)
+
+Looked at for structure, not copied: *Mean Time* by Paromita Chakraborty (type overlapped by the watch), *Halden* by Md Mafuzur Rahman (one flat field, dial ticks), *Rolevs* by Peno Lab (colour taken from the dial), *Veroux* by Creativilo (magazine masthead).
 
 ## What each page must drive
 
 | Page | One action |
 | --- | --- |
-| Home | Open a collection |
-| Collection | Open a watch |
-| Product | Add to cart |
-| Cart | Start checkout |
+| Home | Open a watch |
+| Watches | Open a watch |
+| Product | Add to bag |
+| Bag | Check out |
 | Checkout | Pay |
 
-## Needed from the owner
+## Voice
 
-- [ ] Real product photos
-- [ ] Inspiration screenshots
-- [ ] First watches: names, prices, specs, stock
-- [ ] Delivery fees and times, returns and warranty terms
-- [ ] WhatsApp number and business address
+Plain, dry, confident. Say what the watch does and where its name comes from. No invented reviews, awards, scarcity or heritage.

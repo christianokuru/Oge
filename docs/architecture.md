@@ -7,83 +7,71 @@ Browser / PWA
      |
 Cloudflare Worker (Nuxt + server routes)
      |-- Hyperdrive --> Neon Postgres
-     |-- R2 ----------> product images
-     |-- Queues ------> email, stock alerts, reconciliation
-     '-- Paystack / Flutterwave / Stripe
+     |-- R2 ----------> photos uploaded in the admin
+     |-- KV ----------> short-lived cache for catalogue pages
+     |-- Stripe ------> hosted checkout and webhooks
+     '-- Resend ------> order emails
 ```
 
 ## Folder structure
 
 ```text
 app/
-  assets/css/          design tokens
-  components/          base/ product/ cart/ checkout/ admin/
+  assets/css/main.css  design tokens
+  components/          shell/ product/ home/ bag/ checkout/ account/ admin/
   composables/         shared client logic
-  layouts/
   middleware/          UI redirects only, never the security boundary
   pages/
+  utils/
 server/
   api/                 thin handlers: validate, authorise, call a service
-    webhooks/
-  services/            business rules: pricing, orders, stock
-  repositories/        all database queries
-  payments/            one shared interface, one adapter per provider
-  database/            schema and migrations
-  utils/
-shared/                schemas and types used by both sides
-tests/                 unit/ integration/ e2e/
+  services/            business rules and their queries
+  database/            schema, migrations, sample catalogue
+  utils/               database, auth and Stripe clients
+shared/                types, schemas and commercial rules used by both sides
+tests/                 unit/ integration/
 ```
 
-Calls go one way: `api -> services -> repositories`. Handlers contain no SQL and services know nothing about HTTP.
+Calls go one way: `api -> services`. There is no repository layer: Drizzle is already typed, so wrapping each query again would add files without adding safety. Files stay under 200 lines, enforced by ESLint.
 
 ## Database
 
-- Connect with `pg` through Hyperdrive, not the Neon serverless driver. Workers need the `nodejs_compat` flag.
-- Create the client per request, never globally.
-- Use two Hyperdrive bindings, because Hyperdrive caches reads by default:
-
-| Binding | Caching | Use |
-| --- | --- | --- |
-| `DB_CACHED` | On | Catalogue and content |
-| `DB_FRESH` | Off | Stock, orders, payments, sessions, admin |
+- `pg` through Hyperdrive, not the Neon serverless driver, with the `nodejs_compat` flag
+- One connection per request, opened on first use and closed after the response
+- One Hyperdrive binding with **query caching disabled**. Stock, orders and sessions must be fresh, and catalogue pages are cached as HTML instead, which is faster than caching the query
 
 ### Core tables
 
 | Table | Notes |
 | --- | --- |
-| `products`, `variants` | A variant holds SKU, price and stock |
-| `orders`, `order_items` | Items snapshot name and price at purchase |
-| `payments` | Provider, reference, amount, currency, status |
-| `webhook_events` | Unique on provider and event ID |
-| `stock_movements` | Append-only log of every stock change |
-| `watch_units` | Serial number, owner, warranty dates |
-| `audit_log` | Admin actions |
+| `products` | One row per colour; colours share a `family` |
+| `orders`, `order_items` | Items copy name, image and price at purchase |
+| `webhook_events` | Stripe event ID as primary key |
+| `subscribers` | News list and restock requests |
+| `user`, `session`, `account`, `verification`, `rate_limit` | Better Auth |
 
 Money is stored as an integer in the smallest unit with its currency beside it.
 
 ## Payments
 
-| Customer | Provider |
-| --- | --- |
-| Nigeria | Paystack, with Flutterwave as fallback |
-| International | Stripe |
+Stripe hosted Checkout. It handles cards, Apple Pay, Google Pay and 3-D Secure, and card details never reach this app.
 
-1. The browser sends variant IDs and quantities only.
-2. The server prices the cart and creates a pending order with a unique reference.
-3. The customer pays with the provider.
-4. A webhook arrives. Verify its signature against the raw body.
-5. Match status, amount, currency and reference to the stored order.
-6. In one transaction, record the event, mark the order paid and reduce stock.
-7. Queue the emails.
+1. The browser sends slugs, quantities, engraving text and the delivery address. Never prices.
+2. The server prices the bag and creates a `pending` order.
+3. The customer pays on Stripe.
+4. A webhook arrives. Its signature is verified against the raw body.
+5. Status, amount, currency and order are matched to the stored order.
+6. In one transaction: record the event, mark the order paid, reduce stock.
+7. The confirmation email goes out after the transaction commits.
 
-The redirect back to the site never proves payment. Stock is reduced with a conditional update (`where stock >= quantity`). If a paid order can no longer be filled, flag it for refund and alert an admin. A scheduled job re-checks old pending orders with the provider.
+The redirect back to the site never proves payment. Stock is reduced with a conditional update (`where stock >= quantity`). If the last watch went to someone else first, the order becomes `refund_due` for an admin to refund.
 
 ## Security
 
-- Better Auth sessions in secure, HTTP-only cookies; two-factor for admins
+- Better Auth sessions in secure, HTTP-only cookies
 - Role and ownership checks on the server for every order, address and admin route
 - Schema validation on all input
-- Rate limits on login, password reset, checkout and coupons
+- Rate limits on login, checkout and sign-up forms
 - Content Security Policy and standard security headers
 - Secrets in Worker secrets only. **This repository is public.**
 - Card details never touch this app
