@@ -2,6 +2,9 @@
 
 import bpy
 
+from .fonts import WORK
+
+SCANS = WORK / "scans"  # written by fetch_scans.py
 METALS = {
     "steel": ("#d9d9d8", 1.0),
     "gold": ("#edc68c", 1.0),
@@ -22,6 +25,13 @@ class Nodes:
         self.material.use_nodes = True
         self.tree = self.material.node_tree
         self.shader = self.tree.nodes["Principled BSDF"]
+
+    @classmethod
+    def of(cls, material):
+        """More nodes for a material that is already built."""
+        nodes = cls.__new__(cls)
+        nodes.material, nodes.tree = material, material.node_tree
+        return nodes
 
     def add(self, kind, inputs=None, **settings):
         node = self.tree.nodes.new(f"ShaderNode{kind}")
@@ -52,11 +62,34 @@ class Nodes:
         inputs = {"Scale": scale, "Detail": detail, "Vector": vector}
         return self.add("TexNoise", inputs).outputs[0]
 
+    def remap(self, value, low, high, start=0.0, stop=1.0, smooth=False):
+        """Stretch start..stop over low..high, clamped at both ends."""
+        inputs = {"Value": value, "From Min": start, "From Max": stop, "To Min": low, "To Max": high}
+        return self.add("MapRange", inputs, interpolation_type="SMOOTHSTEP" if smooth else "LINEAR").outputs[0]
+
+    def scan(self, name, vector, colour=False):
+        node = self.add("TexImage", {"Vector": vector})
+        node.image = bpy.data.images.load(str(SCANS / name), check_existing=True)
+        node.image.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+        return node.outputs[0]
+
 
 def polished(metal):
+    """A mirror that has been handled: hairlines in two directions and faint smudges."""
     colour, metallic = METALS[metal]
     n = Nodes(f"{metal} polished")
-    n.set(Base_Color=linear(colour), Metallic=metallic, Roughness=0.2 if metal == "black" else 0.1)
+    position = n.add("TexCoord").outputs["Object"]
+    lines = []
+    for turn in (0.5, -1.1):
+        inputs = {"Vector": position, "Rotation": (0, 0, turn), "Scale": (14, 0.35, 14)}
+        along = n.add("Mapping", inputs).outputs[0]
+        lines.append(n.remap(n.noise(1.0, along, detail=3), 0, 1, 0.63, 0.7))
+    hair = n.math("MAXIMUM", *lines)
+    smudge = n.remap(n.noise(0.16, position, detail=3), 0, 0.05, 0.42, 0.68)
+    clean = n.math("ADD", smudge, 0.155 if metal == "black" else 0.055)
+    n.set(Base_Color=linear(colour), Metallic=metallic)
+    n.set(Roughness=n.math("ADD", clean, n.math("MULTIPLY", hair, 0.07)))
+    n.bump(hair, 0.03, 0.003)
     return n.material
 
 
@@ -92,6 +125,8 @@ def dial(colour, finish):
     n = Nodes(f"dial {colour}")
     position = n.add("TexCoord").outputs["Object"]
     base = linear(colour)
+    if finish in ("sunburst", "brushed"):
+        n.set(Coat_Weight=0.35, Coat_Roughness=0.08)
     if finish == "sunburst":
         rays = n.noise(1.0, _polar(n, position, 70, 0.05), detail=6)
         tangent = n.add("Tangent", direction_type="RADIAL", axis="Z").outputs[0]
@@ -133,16 +168,11 @@ def paint(colour, roughness=0.5):
 
 
 def crystal():
-    """Coated sapphire: a clear pane with a faint reflection, so the dial stays readable."""
+    """Sapphire you can see: clear in the middle, reflecting more towards the edge."""
     n = Nodes("crystal")
-    fresnel = n.add("Fresnel", {"IOR": 1.5}).outputs[0]
-    glass = n.add(
-        "MixShader",
-        {
-            0: n.math("MULTIPLY", fresnel, 0.45),
-            1: n.add("BsdfTransparent").outputs[0],
-            2: n.add("BsdfGlossy", {"Roughness": 0.02}).outputs[0],
-        },
-    )
+    fresnel = n.add("Fresnel", {"IOR": 1.62}).outputs[0]
+    clear = n.add("BsdfTransparent", {"Color": (0.985, 0.992, 0.99, 1)}).outputs[0]
+    shine = n.add("BsdfGlossy", {"Color": (0.86, 0.92, 1, 1), "Roughness": 0.012}).outputs[0]
+    glass = n.add("MixShader", {0: n.math("MULTIPLY", fresnel, 0.85), 1: clear, 2: shine})
     n.tree.links.new(glass.outputs[0], n.tree.nodes["Material Output"].inputs[0])
     return n.material

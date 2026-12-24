@@ -1,9 +1,9 @@
 """Leather and canvas straps, swept along a path in the y-z plane."""
 
-from math import cos, hypot, pi, sin
+from math import hypot, pi, sin
 
+from . import stitches
 from .geometry import add_mesh
-from .materials import paint
 from .skins import canvas, leather
 
 LEATHER_SECTION = [  # (share of half width, share of thickness)
@@ -37,6 +37,18 @@ CANVAS_SECTION = [
 ]
 
 
+def smooth(points, steps=5):
+    """Catmull-Rom curve through the section, so its outline shows no straight segments."""
+    out = []
+    for i in range(len(points) - 1):
+        p0, p1, p2, p3 = (points[min(max(j, 0), len(points) - 1)] for j in (i - 1, i, i + 1, i + 2))
+        for k in range(steps):
+            t = k / steps
+            weights = (-t + 2 * t**2 - t**3, 2 - 5 * t**2 + 3 * t**3, t + 4 * t**2 - 3 * t**3, t**3 - t**2)
+            out.append(tuple(sum(w * p[axis] for w, p in zip(weights, (p0, p1, p2, p3))) / 2 for axis in (0, 1)))
+    return [*out, points[-1]]
+
+
 class Path:
     """Polyline in (y, z) sampled by distance. `side` is +1 above the case, -1 below."""
 
@@ -64,7 +76,7 @@ class Path:
         return Path([(y, -z) for y, z in self.points], self.side)
 
 
-def bezier(p0, p1, p2, p3, steps=48):
+def bezier(p0, p1, p2, p3, steps=200):
     out = []
     for i in range(steps + 1):
         t, u = i / steps, 1 - i / steps
@@ -99,9 +111,9 @@ def open_path(start, table, length, side):
 def strap(name, path, width, spec, thickness=(3.6, 2.2), taper=0.9, pointed=False):
     """Sweep the section along the path and add stitching. Width tapers to `taper`."""
     is_leather = spec["kind"] == "leather"
-    half = LEATHER_SECTION if is_leather else CANVAS_SECTION
+    half = smooth(LEATHER_SECTION if is_leather else CANVAS_SECTION)
     section = half + [(-x, z) for x, z in reversed(half[1:])]
-    rows = max(60, int(path.length))
+    rows = max(120, int(path.length * 2))
     verts, uvs = [], []
 
     def half_width(s):
@@ -132,42 +144,9 @@ def strap(name, path, width, spec, thickness=(3.6, 2.2), taper=0.9, pointed=Fals
         for i in range(n)
     ]
     faces += [tuple(range(n)), tuple(range(len(verts) - n, len(verts)))]
-    body = add_mesh(name, verts, faces, leather(spec) if is_leather else canvas(spec, width), uvs=uvs)
-    stitching(name, path, spec, half_width, height, is_leather, path.length - (width * 0.3 if pointed else 2))
+    skin = leather(spec, (width, path.length, taper)) if is_leather else canvas(spec, width)
+    body = add_mesh(name, verts, faces, skin, uvs=uvs)
+    seam = stitches.LEATHER if is_leather else stitches.CANVAS
+    end = path.length - (width * 0.3 if pointed else 2)
+    stitches.stitching(name, path, spec["stitch"], seam, half_width, height, end)
     return body
-
-
-def stitching(name, path, spec, half_width, height, is_leather, end):
-    """Thread stitches as short capsules sitting in the groove along each edge."""
-    pitch, length, inset, depth = (3.1, 2.2, 0.815, 0.18) if is_leather else (2.6, 1.9, 0.82, 0.48)
-    rings, sides = 7, 8
-    verts, faces = [], []
-    s = 3.0
-    while s + length < end:
-        for edge in (-inset, inset):
-            faces += _tube_faces(len(verts), rings, sides)
-            for k in range(rings):
-                along = s + length * k / (rings - 1)
-                bulge = sin(pi * (k + 0.35) / 6.7)
-                lift = depth * height(along) + 0.16 * bulge - 0.06
-                verts += _thread_ring(path, along, edge * half_width(along), lift, 0.24 * (0.45 + 0.55 * bulge), sides)
-        s += pitch
-    add_mesh(f"{name} stitches", verts, faces, paint(spec["stitch"], 0.75))
-
-
-def _thread_ring(path, along, x, lift, radius, sides):
-    (y, z), up = path.sample(along)
-    ring = []
-    for j in range(sides):
-        angle = 2 * pi * j / sides
-        h = lift + radius * sin(angle) * 0.7
-        ring.append((x + radius * cos(angle), y + up[0] * h, z + up[1] * h))
-    return ring
-
-
-def _tube_faces(base, rings, sides):
-    faces = []
-    for k in range(rings - 1):
-        a, b = base + k * sides, base + (k + 1) * sides
-        faces += [(a + j, a + (j + 1) % sides, b + (j + 1) % sides, b + j) for j in range(sides)]
-    return faces

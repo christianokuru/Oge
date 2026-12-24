@@ -15,4 +15,6 @@ All four come from Wikimedia Commons and allow commercial use with credit. Each 
 
 Rendered for Ogè with the scripts in `tools/render/`. They are 3D renders, not photographs.
 
+The leather is a scan from [ambientCG](https://ambientcg.com/view?id=Leather030) and the studio in the reflections is from [Poly Haven](https://polyhaven.com/a/studio_small_09). Both are CC0, so no credit is required.
+
 Dial lettering uses [Imbue](https://github.com/google/fonts/tree/main/ofl/imbue) and [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed), both under the SIL Open Font Licence.

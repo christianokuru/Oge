@@ -17,7 +17,7 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def settings(width, height, samples, transparent=True):
+def settings(width, height, samples, transparent=True, fine=False):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.render.resolution_x, scene.render.resolution_y = width, height
@@ -36,6 +36,9 @@ def settings(width, height, samples, transparent=True):
     cycles.transparent_max_bounces = 12
     cycles.caustics_reflective = cycles.caustics_refractive = False
     cycles.sample_clamp_indirect = 6
+    if fine:  # keeps leather grain and hairlines that the denoiser would smooth away
+        cycles.adaptive_threshold, cycles.max_bounces, cycles.sample_clamp_indirect = 0.006, 10, 10
+        cycles.denoising_input_passes, cycles.denoising_prefilter = "RGB_ALBEDO_NORMAL", "ACCURATE"
 
 
 def world(stops, strength=1.0):
@@ -114,7 +117,8 @@ def shadow_catcher(depth, up=(0, 0, 1), fill=1.6, size=900):
     plane.is_shadow_catcher = True
     plane.visible_glossy = plane.visible_diffuse = False
     for obj in bpy.context.scene.objects:
-        if obj.type == "LIGHT" and obj.name not in ("key", "dial sweep"):
+        # A light already kept to some objects never reaches the floor.
+        if obj.type == "LIGHT" and obj.name != "key" and not obj.light_linking.receiver_collection:
             link_light(obj, [plane], "EXCLUDE")
     lift = area_light("floor fill", Vector(up) * (depth + 450), 200, 200, fill)
     lift.data.use_shadow = False

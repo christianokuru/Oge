@@ -8,7 +8,7 @@ const { image, sizes = '100vw', priority = false } = defineProps<{
   priority?: boolean
 }>()
 
-const srcset = computed(() => PHOTO_WIDTHS.map(width => `${image.base}-${width}.webp ${width}w`).join(', '))
+const srcset = computed(() => PHOTO_WIDTHS.map(width => `${photoUrl(image.base, width)} ${width}w`).join(', '))
 
 // Without this, the photo queues behind the scripts and shows seconds later on slow data.
 if (priority) {
@@ -20,7 +20,7 @@ if (priority) {
 
 <template>
   <img
-    :src="`${image.base}-960.webp`"
+    :src="photoUrl(image.base, 960)"
     :srcset="srcset"
     :sizes="sizes"
     :alt="image.alt"

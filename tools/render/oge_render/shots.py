@@ -4,7 +4,7 @@ from math import radians
 
 import bpy
 
-from . import framing, studio
+from . import daylight, framing, studio
 from .catalogue import MODELS, STRAPS, WATCHES
 from .watch import LOOP_DROP, loose_strap, watch
 
@@ -24,6 +24,16 @@ def stage(size, samples, view, power=2.7, **card):
     studio.reflection_card(view, **card)
 
 
+def daylight_stage(size, samples, model):
+    """The studio lights again, but the metal reflects a real room and the glass a window."""
+    studio.settings(*size, samples, fine=True)
+    daylight.photographed_studio()
+    studio.softboxes(2.7)
+    studio.reflection_card(OVERHEAD, sweep=((-62, 88, 0), 3.6))
+    daylight.window(model["dome"] / model["dial"] if "dome" in model else 0)
+    daylight.fill()
+
+
 def front(slug, size, samples):
     if slug in STRAPS:
         subject = loose_strap(slug)
@@ -31,7 +41,7 @@ def front(slug, size, samples):
         studio.shadow_catcher(-2)
     else:
         subject = watch(slug)
-        stage(size, samples, OVERHEAD)
+        daylight_stage(size, samples, MODELS[WATCHES[slug]["model"]])
         studio.shadow_catcher(-LOOP_DROP - 8)
     framing.fit(framing.camera(OVERHEAD), [subject], 0.86)
 
