@@ -17,21 +17,18 @@ const problems = computed(() => [
 </script>
 
 <template>
-  <div
-    role="alert"
-    class="border-l-4 border-alert pl-4"
-  >
+  <div class="border-l-4 border-alert pl-4">
     <p
       v-for="problem in problems"
       :key="problem"
     >
       {{ problem }}
     </p>
-    <NuxtLink
+    <UButton
       to="/bag"
-      class="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+      class="mt-4"
     >
       Change your bag
-    </NuxtLink>
+    </UButton>
   </div>
 </template>

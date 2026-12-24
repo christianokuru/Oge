@@ -2,7 +2,13 @@
 import type { OrderItemView } from '#shared/types/order'
 
 /** The bought watch on its own colour, lying across the headline. */
-const { item } = defineProps<{ title: string, item: OrderItemView, large?: boolean }>()
+const { title, item } = defineProps<{ title: string, item: OrderItemView, large?: boolean }>()
+
+/** Filled only when the status changes on screen. The first one is read as the heading. */
+const announcement = ref('')
+watch(() => title, (changed) => {
+  announcement.value = changed
+})
 </script>
 
 <template>
@@ -13,10 +19,15 @@ const { item } = defineProps<{ title: string, item: OrderItemView, large?: boole
     <h1
       class="display"
       :class="large ? 'pb-[0.12em] text-hero md:max-w-[5ch]' : 'max-w-[9ch] text-title'"
-      role="status"
     >
       {{ title }}
     </h1>
+    <p
+      role="status"
+      class="sr-only"
+    >
+      {{ announcement }}
+    </p>
     <ProductImage
       :image="item.image"
       sizes="(min-width: 1024px) 45vw, 75vw"

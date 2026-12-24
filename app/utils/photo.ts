@@ -17,6 +17,24 @@ export async function preparePhoto(file: File, field: string): Promise<FormData>
   return form
 }
 
+/** Our cut-out photos leave at least a quarter of the frame fully clear. With the background left in, none of it is. */
+const CLEAR_SHARE = 0.1
+
+export async function hasClearBackground(base: string): Promise<boolean> {
+  const photo = new Image()
+  photo.src = `${base}-480.webp`
+  await photo.decode()
+  const canvas = document.createElement('canvas')
+  canvas.width = photo.naturalWidth
+  canvas.height = photo.naturalHeight
+  const context = canvas.getContext('2d')!
+  context.drawImage(photo, 0, 0)
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+  let clear = 0
+  for (let alpha = 3; alpha < data.length; alpha += 4) if (!data[alpha]) clear++
+  return clear / (data.length / 4) > CLEAR_SHARE
+}
+
 async function resize(source: ImageBitmap, width: number, field: string): Promise<Blob> {
   const scale = Math.min(1, width / source.width)
   const canvas = document.createElement('canvas')

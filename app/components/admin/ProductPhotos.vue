@@ -11,6 +11,15 @@ const problem = ref('')
 /** Set once a photo has been saved with its background filled in. */
 const filled = ref(false)
 
+const mainPhoto = computed(() => images.value[0]?.base)
+const solidBackground = ref(false)
+watch(mainPhoto, async (base) => {
+  solidBackground.value = false
+  // A photo that will not load is a different problem, and not one to guess about.
+  const isClear = !base || await hasClearBackground(base).catch(() => true)
+  if (base === mainPhoto.value) solidBackground.value = !isClear
+}, { immediate: true })
+
 async function add(event: Event) {
   const input = event.target as HTMLInputElement
   const files = [...input.files ?? []].slice(0, MAX_PHOTOS - images.value.length)
@@ -42,6 +51,16 @@ function makeMain(index: number) {
     </legend>
     <p class="mt-2 text-mute">
       Upright photos, four wide by five tall, with the background removed. The first one is the main photo.
+    </p>
+    <p
+      role="status"
+      class="mt-4 border-l-4 border-alert pl-4 empty:hidden"
+    >
+      <template v-if="solidBackground">
+        The front photo needs a clear background. This one is solid, so it covers the watch's name in the shop. {{ filled
+          ? 'This browser cannot save clear photos. Upload it again from Chrome.'
+          : 'Remove the background, save it as a PNG and upload it again.' }}
+      </template>
     </p>
     <ul
       v-if="images.length"

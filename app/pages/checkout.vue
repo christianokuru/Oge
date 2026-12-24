@@ -153,8 +153,13 @@ onUnmounted(() => window.removeEventListener('pageshow', allowPaying))
           :zone="zone"
           class="mb-6 lg:hidden"
         />
+        <CheckoutStock
+          v-if="quote && !quote.purchasable"
+          :quote="quote"
+          role="alert"
+        />
         <p
-          v-if="problem || failure"
+          v-else-if="problem || failure"
           role="alert"
           class="mb-5 border-l-4 border-alert pl-4"
         >
@@ -169,14 +174,7 @@ onUnmounted(() => window.removeEventListener('pageshow', allowPaying))
           </button>
         </p>
         <UButton
-          v-if="quote && !quote.purchasable"
-          to="/bag"
-          block
-        >
-          Change your bag
-        </UButton>
-        <UButton
-          v-else
+          v-if="!quote || quote.purchasable"
           type="submit"
           block
           class="min-h-15 text-lg"

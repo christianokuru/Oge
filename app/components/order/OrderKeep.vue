@@ -3,6 +3,9 @@ const { token, claimed } = defineProps<{ token: string, claimed: boolean }>()
 
 const { data: session } = await useSession()
 const path = `/orders/${token}`
+/** Where to come back to after signing in, with a note to save the order straight away. */
+const next = `${path}?claim=1`
+const route = useRoute()
 const inAccount = ref(claimed)
 const copied = ref(false)
 const problem = ref('')
@@ -26,6 +29,12 @@ async function claim() {
     problem.value = errorMessage(error, 'That did not save. Check your connection and try again.')
   }
 }
+
+onMounted(async () => {
+  if (!route.query.claim || !session.value || inAccount.value) return
+  await claim()
+  navigateTo(path, { replace: true })
+})
 </script>
 
 <template>
@@ -57,7 +66,7 @@ async function claim() {
     </p>
     <template v-else-if="!inAccount">
       <p class="mt-6">
-        {{ session ? 'You can also keep it with your other orders.' : 'With an account you can find it without the link.' }}
+        {{ session ? 'You can also keep it with your other orders.' : 'Create an account or sign in, and we will save this order there.' }}
       </p>
       <button
         v-if="session"
@@ -72,11 +81,11 @@ async function claim() {
         class="flex gap-6"
       >
         <NuxtLink
-          :to="{ path: '/account/create', query: { next: path } }"
+          :to="{ path: '/account/create', query: { next } }"
           class="flex min-h-11 items-center font-medium underline underline-offset-4"
         >Create an account</NuxtLink>
         <NuxtLink
-          :to="{ path: '/account/sign-in', query: { next: path } }"
+          :to="{ path: '/account/sign-in', query: { next } }"
           class="flex min-h-11 items-center font-medium underline underline-offset-4"
         >Sign in</NuxtLink>
       </p>
