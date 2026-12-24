@@ -2,15 +2,8 @@
 // The usual header and footer link to things that need a connection.
 definePageMeta({ layout: false })
 
-/**
- * The service worker shows this page at the address the visitor asked for, so go back there.
- * Offline, scripts may not load. The empty href then reloads that address on its own.
- */
-function retry() {
-  const [visit] = performance.getEntriesByType('navigation')
-  location.assign(visit?.name ?? '/')
-}
-
+// The service worker shows this page at the address the visitor asked for. It runs no scripts (see
+// `routeRules`), because the app would try to open that address again and fail.
 useSeoMeta({ title: 'No connection', robots: 'noindex' })
 </script>
 
@@ -27,7 +20,6 @@ useSeoMeta({ title: 'No connection', robots: 'noindex' })
       <a
         href=""
         class="mt-6 flex min-h-13 items-center justify-center bg-ink px-6 text-base font-medium text-paper"
-        @click.prevent="retry"
       >Try again</a>
     </div>
   </main>

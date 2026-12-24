@@ -72,7 +72,7 @@ export default defineNuxtConfig({
     '/**': { headers: securityHeaders },
     '/fonts/**': { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
     '/images/**': { headers: { 'Cache-Control': 'public, max-age=2592000' } },
-    '/offline': { prerender: true },
+    '/offline': { prerender: true, noScripts: true },
     '/bag': privatePage,
     '/checkout/**': privatePage,
     '/orders/**': privatePage,
