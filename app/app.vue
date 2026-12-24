@@ -18,6 +18,7 @@ useSeoMeta({
 
 <template>
   <UApp :toaster="{ position: 'bottom-center' }">
+    <NuxtPwaManifest />
     <NuxtLoadingIndicator
       color="var(--color-ink)"
       :height="2"

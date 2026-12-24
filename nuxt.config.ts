@@ -1,21 +1,5 @@
-const securityHeaders = {
-  'Content-Security-Policy': [
-    'default-src \'self\'',
-    'script-src \'self\' \'unsafe-inline\'',
-    'style-src \'self\' \'unsafe-inline\'',
-    'img-src \'self\' data: blob:',
-    'font-src \'self\'',
-    'connect-src \'self\'',
-    'form-action \'self\' https://checkout.stripe.com',
-    'frame-ancestors \'none\'',
-    'base-uri \'self\'',
-    'object-src \'none\''
-  ].join('; '),
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
-}
+import { pwa } from './config/pwa'
+import { securityHeaders } from './config/security-headers'
 
 // Public pages change only when the shop is edited. A new build must not reuse HTML that
 // points at the previous build's scripts, so the cache is grouped by build.
@@ -25,7 +9,22 @@ const cachedPage = {
 const privatePage = { headers: { 'Cache-Control': 'private, no-store' } }
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxt/eslint'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@vite-pwa/nuxt'],
+
+  $production: {
+    routeRules: {
+      '/': cachedPage,
+      '/watches/**': cachedPage,
+      '/straps/**': cachedPage,
+      '/gifts': cachedPage,
+      '/about': cachedPage,
+      '/help/**': cachedPage,
+      '/legal/**': cachedPage
+    },
+    nitro: {
+      storage: { cache: { driver: 'cloudflare-kv-binding', binding: 'CACHE' } }
+    }
+  },
   devtools: { enabled: false },
 
   app: {
@@ -37,6 +36,8 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#FFFFFF' }
       ],
       link: [
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
         { rel: 'preload', href: '/fonts/imbue.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'preload', href: '/fonts/schibsted-grotesk.woff2', as: 'font', type: 'font/woff2', crossorigin: '' }
       ]
@@ -64,6 +65,7 @@ export default defineNuxtConfig({
     '/**': { headers: securityHeaders },
     '/fonts/**': { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
     '/images/**': { headers: { 'Cache-Control': 'public, max-age=2592000' } },
+    '/offline': { prerender: true },
     '/bag': privatePage,
     '/checkout/**': privatePage,
     '/orders/**': privatePage,
@@ -79,21 +81,7 @@ export default defineNuxtConfig({
     alias: { 'pg-native': 'unenv/mock/empty' }
   },
 
-  $production: {
-    routeRules: {
-      '/': cachedPage,
-      '/watches/**': cachedPage,
-      '/straps/**': cachedPage,
-      '/gifts': cachedPage,
-      '/about': cachedPage,
-      '/help/**': cachedPage,
-      '/legal/**': cachedPage
-    },
-    nitro: {
-      storage: { cache: { driver: 'cloudflare-kv-binding', binding: 'CACHE' } }
-    }
-  },
-
   typescript: { strict: true, typeCheck: false },
-  eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } }
+  eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } },
+  pwa
 })
