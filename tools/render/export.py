@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from oge_render.export import PRODUCT_WIDTHS, SCENE_WIDTHS, write_webp
+from oge_render.export import HAND_WIDTHS, PRODUCT_WIDTHS, SCENE_WIDTHS, write_webp
 from oge_render.fonts import WORK
 
 IMAGES = Path(__file__).resolve().parents[2] / "public/images"
@@ -23,6 +23,8 @@ def main():
             continue
         if png.parent.name == "editorial":
             write_webp(png, IMAGES / name, SCENE_WIDTHS, opaque=True)
+        elif png.stem in ("hour", "minute", "second"):
+            write_webp(png, IMAGES / "products" / name, HAND_WIDTHS)
         else:
             write_webp(png, IMAGES / "products" / name, PRODUCT_WIDTHS)
 

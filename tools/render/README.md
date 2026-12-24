@@ -23,6 +23,8 @@ python export.py                                                            # PN
 python og.py                                                                # social card, after the fronts exist
 ```
 
+`face`, `hour`, `minute` and `second` are the layers of the home page watch that tells the real time. They are rendered only when named: `--shot face hour minute second --slug marina-salt`.
+
 `back-blank` renders only the patch under the engraving, so render `back` at the same width first.
 
 ## Where to change things

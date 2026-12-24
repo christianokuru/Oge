@@ -5,12 +5,13 @@ from math import radians
 import bpy
 
 from . import framing, studio
-from .catalogue import STRAPS
+from .catalogue import MODELS, STRAPS, WATCHES
 from .watch import LOOP_DROP, loose_strap, watch
 
 CARD = [(0.0, 0.02), (0.18, 0.04), (0.34, 0.5), (0.5, 0.16), (0.78, 0.55), (1.0, 0.42)]
 OVERHEAD = (0, 0, 1)
 STANDING = (0.72, 0.24, 1)
+HANDS = ("hour hand", "minute hand", "second hand", "hand cap")
 MACRO = (0.28, -0.5, 1)
 TABLE = (0.3, -0.62, 1)
 
@@ -78,4 +79,36 @@ def back_blank(slug, size, samples):
     region.border_min_y, region.border_max_y = 0.42, 0.58
 
 
+def face(slug, size, samples):
+    """The front with its hands taken off, for a watch that tells the real time."""
+    front(slug, size, samples)
+    for obj in bpy.data.objects:
+        if obj.name.startswith(HANDS):
+            obj.hide_render = True
+
+
+def hand(*parts):
+    """One hand pointing at 12 in a square as wide as the dial, so the site can turn it about the middle."""
+
+    def shot(slug, size, samples):
+        watch(slug)
+        stage((size[0], size[0]), samples, OVERHEAD)
+        framing.frame_height(framing.camera(OVERHEAD), MODELS[WATCHES[slug]["model"]]["dial"] * 2)
+        for obj in bpy.data.objects:
+            obj.visible_camera = obj.name.startswith(parts)
+            obj.hide_render = obj.name.startswith(HANDS) and not obj.visible_camera
+            if obj.visible_camera:
+                obj.rotation_euler.z = 0
+
+    return shot
+
+
 SHOTS = {"front": front, "angle": angle, "detail": detail, "back": back, "back-blank": back_blank}
+
+# Layers of a watch that tells the real time. Rendered only when asked for by name.
+LAYERS = {
+    "face": face,
+    "hour": hand("hour hand"),
+    "minute": hand("minute hand", "hand cap"),
+    "second": hand("second hand", "hand cap"),
+}

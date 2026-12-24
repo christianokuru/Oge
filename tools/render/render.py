@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from oge_render import studio
 from oge_render.catalogue import STRAPS, WATCHES
 from oge_render.fonts import WORK
-from oge_render.shots import SHOTS
+from oge_render.shots import LAYERS, SHOTS
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
                 continue
             started = time.time()
             studio.reset()
-            SHOTS[shot](slug, (args.width, args.width * 5 // 4), args.samples)
+            (SHOTS | LAYERS)[shot](slug, (args.width, args.width * 5 // 4), args.samples)
             studio.render(args.out / slug / f"{shot}.png")
             print(f"done {slug} {shot} {time.time() - started:.0f}s", flush=True)
 

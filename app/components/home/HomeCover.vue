@@ -17,10 +17,9 @@ const sizes = '(min-width: 768px) 50rem, 75vw'
       <h1 class="display cover-title absolute inset-0 -z-10 flex flex-col justify-between px-gutter landscape:flex-row">
         <span class="cover-left">Lagos</span> <span class="cover-right">time</span>
       </h1>
-      <ProductImage
+      <LiveWatch
         :image="watch.image"
         :sizes="sizes"
-        priority
         class="cover-watch absolute top-1/2 left-[64%] h-[106%] max-h-[140vw] w-auto max-w-none -translate-1/2 landscape:left-[52%] landscape:h-[118%]"
       />
     </div>

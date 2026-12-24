@@ -61,7 +61,7 @@ const FAMILIES: Family[] = [
     story: 'Marina is where Lagos puts on a good shirt. The case is thin enough to disappear under a cuff, the markers are applied by hand, and there is no date window, because at dinner nobody should be checking.',
     specs: {
       'Case': '38mm steel, 7.5mm thick',
-      'Movement': 'Quartz, sweeping seconds',
+      'Movement': 'Quartz',
       'Crystal': 'Domed sapphire',
       'Water resistance': '50 metres',
       'Lug width': '18mm'
