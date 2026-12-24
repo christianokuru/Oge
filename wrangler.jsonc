@@ -5,9 +5,11 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  // Beside the database, because opening a connection takes several round trips. Hyperdrive keeps
+  // connections open, so remove this once it is on and cached pages will be quicker far from Frankfurt.
+  "placement": { "region": "aws:eu-central-1" },
   // Invocation logs would record order links, which are secrets. Errors are still logged.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
-  "placement": { "mode": "smart" },
   "vars": {
     "NUXT_PUBLIC_SITE_URL": "https://oge.okuruchristian.workers.dev",
     "NUXT_PUBLIC_STORE_OPEN": "false"
