@@ -1,4 +1,5 @@
-import { boolean, char, index, integer, jsonb, pgEnum, pgTable, serial, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import { boolean, char, check, index, integer, jsonb, pgEnum, pgTable, serial, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
 import type { ProductImage, ProductSpec } from '../../../shared/types/product'
 import { user } from './auth'
 
@@ -32,7 +33,11 @@ export const products = pgTable('products', {
   position: integer('position').notNull().default(0),
   createdAt,
   updatedAt
-}, table => [index('products_listing').on(table.visible, table.kind, table.position)])
+}, table => [
+  index('products_listing').on(table.visible, table.kind, table.position),
+  check('products_stock_not_negative', sql`${table.stock} >= 0`),
+  check('products_price_positive', sql`${table.price} > 0`)
+])
 
 export const orders = pgTable('orders', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -65,7 +70,8 @@ export const orders = pgTable('orders', {
   updatedAt
 }, table => [
   index('orders_by_status').on(table.status, table.createdAt),
-  index('orders_by_user').on(table.userId, table.createdAt)
+  index('orders_by_user').on(table.userId, table.createdAt),
+  check('orders_total_not_negative', sql`${table.total} >= 0`)
 ])
 
 /** Name, image and price are copied so later catalogue edits never change a past order. */
@@ -80,7 +86,10 @@ export const orderItems = pgTable('order_items', {
   unitPrice: integer('unit_price').notNull(),
   engraving: text('engraving'),
   engravingPrice: integer('engraving_price').notNull().default(0)
-}, table => [index('order_items_by_order').on(table.orderId)])
+}, table => [
+  index('order_items_by_order').on(table.orderId),
+  check('order_items_quantity_positive', sql`${table.quantity} > 0`)
+])
 
 /** Stripe may deliver an event more than once. The primary key makes the second one a no-op. */
 export const webhookEvents = pgTable('webhook_events', {
@@ -96,4 +105,7 @@ export const subscribers = pgTable('subscribers', {
   productId: uuid('product_id').references(() => products.id, { onDelete: 'cascade' }),
   notifiedAt: timestamp('notified_at', { withTimezone: true }),
   createdAt
-}, table => [unique('subscribers_once').on(table.email, table.productId).nullsNotDistinct()])
+}, table => [
+  unique('subscribers_once').on(table.email, table.productId).nullsNotDistinct(),
+  index('subscribers_by_product').on(table.productId)
+])

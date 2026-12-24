@@ -1,11 +1,10 @@
 import { and, desc, eq, isNotNull, isNull, or } from 'drizzle-orm'
 import type { AccountOrder, OrderView } from '#shared/types/order'
+import { countryName } from '#shared/utils/address'
 import { orderNumber } from '#shared/utils/order'
 import { DELIVERY_ZONES, type DeliveryZone } from '#shared/utils/store'
 import { orderItems, orders, products } from '../database/schema'
 import type { Database } from '../utils/db'
-
-const countryNames = new Intl.DisplayNames(['en'], { type: 'region' })
 
 export function getOrderItems(database: Database, orderId: string) {
   return database.select({
@@ -36,7 +35,7 @@ export async function getOrderByToken(database: Database, token: string): Promis
       order.line1,
       order.line2,
       [order.city, order.region, order.postcode].filter(Boolean).join(', '),
-      countryNames.of(order.country)
+      countryName(order.country)
     ].filter(line => !!line) as string[],
     claimed: order.userId !== null,
     deliveryEstimate: DELIVERY_ZONES[order.zone as DeliveryZone].estimate,

@@ -3,6 +3,8 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { orders, products, subscribers, user } from '../../server/database/schema'
 import { adminRoutes } from '../support/admin'
 import { post, request, signUp } from '../support/app'
+import { backgroundWork } from '../support/plugins'
+import { config } from '../support/nitro'
 import { addOrder, addProduct, database, reset, statusOf, stockOf } from '../support/data'
 
 beforeEach(async () => {
@@ -88,6 +90,8 @@ describe('products', () => {
   })
 
   it('tells people waiting only when there is something to buy', async () => {
+    Object.assign(config, { resendApiKey: 're_test', emailFrom: 'orders@example.com' })
+    vi.stubGlobal('fetch', async () => new Response('{}'))
     const cookie = await signUpAdmin()
     const product = await addProduct({ slug: 'marina', stock: 0, visible: false })
     await database.insert(subscribers).values({ email: 'ada@example.com', productId: product.id })
@@ -97,6 +101,9 @@ describe('products', () => {
     expect(await told()).toBe(false)
     await database.update(products).set({ visible: true }).where(eq(products.id, product.id))
     await post(`/api/admin/products/${product.id}/stock`, { from: 3, to: 4 }, { cookie })
+    await backgroundWork()
     expect(await told()).toBe(true)
+    vi.unstubAllGlobals()
+    Object.assign(config, { resendApiKey: '', emailFrom: '' })
   })
 })

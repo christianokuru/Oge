@@ -4,10 +4,12 @@ import { startCheckout } from '../services/checkout'
 import { quoteBag } from '../services/pricing'
 
 export default defineEventHandler(async (event) => {
-  await limitRequests(event, 'checkout')
+  await limitRequests(event, 'FORM_LIMIT', 'checkout')
 
   const { stripeSecretKey, public: { siteUrl, storeOpen } } = useRuntimeConfig(event)
-  if (!storeOpen || !stripeSecretKey) {
+  // Guests get the link to their order by email, so the live shop does not sell without it.
+  const canSendLink = emailIsSetUp(event) || process.env.NODE_ENV !== 'production'
+  if (!storeOpen || !stripeSecretKey || !canSendLink) {
     throw createError({ statusCode: 503, message: 'The shop is not taking orders yet. Your bag is saved for when it does.' })
   }
 
@@ -15,7 +17,7 @@ export default defineEventHandler(async (event) => {
   const database = await useDatabase(event)
   const quote = await quoteBag(database, input)
   if (!quote.purchasable) {
-    throw createError({ statusCode: 409, message: 'Something in your bag has just sold out. Check your bag and try again.' })
+    throw createError({ statusCode: 409, message: 'Something in your bag cannot be bought as it is. Check your bag and try again.' })
   }
 
   const user = await getUser(event)

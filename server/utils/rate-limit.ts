@@ -1,8 +1,8 @@
 import type { H3Event } from 'h3'
 
 /** Counts per customer address. Without the binding, as in local development, nothing is limited. */
-export async function limitRequests(event: H3Event, action: string) {
-  const limiter = event.context.cloudflare?.env.CHECKOUT_LIMIT
+export async function limitRequests(event: H3Event, binding: 'FORM_LIMIT' | 'QUOTE_LIMIT', action: string) {
+  const limiter = event.context.cloudflare?.env[binding]
   if (!limiter) return
 
   const address = getRequestHeader(event, 'cf-connecting-ip') ?? 'unknown'

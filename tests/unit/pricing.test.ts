@@ -26,10 +26,10 @@ describe('priceBag', () => {
     expect(quote({ lines: [{ slug: 'strap-tan', quantity: 1 }] })).toMatchObject({ delivery: 0, total: 4500 })
   })
 
-  it('ignores engraving on products that cannot be engraved', () => {
-    const [line] = quote({ lines: [{ slug: 'strap-tan', quantity: 1, engraving: 'Ada' }] }).lines
-    expect(line).toMatchObject({ engravingPrice: 0, lineTotal: 4500 })
-    expect(line!.engraving).toBeUndefined()
+  it('will not sell a line whose engraving the product cannot take', () => {
+    const result = quote({ lines: [{ slug: 'strap-tan', quantity: 1, engraving: 'Ada' }] })
+    expect(result.lines[0]).toMatchObject({ engraving: 'Ada', engravingUnavailable: true, engravingPrice: 0, lineTotal: 4500 })
+    expect(result.purchasable).toBe(false)
   })
 
   it('counts lines with different engravings against the same stock', () => {

@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { missingAddressParts } from '../utils/address'
 import { DELIVERY_ZONES, ENGRAVING_PATTERN, STORE, ZONE_KEYS } from '../utils/store'
+import { longText, text } from './text'
 
-const text = (max: number) => z.string().trim().max(max)
 const required = (label: string, max = 120) => text(max).min(1, `Enter ${label}`)
 
 const engraving = text(STORE.engravingMaxLength)
@@ -33,10 +33,14 @@ export const checkoutSchema = quoteSchema.extend({
   region: text(80).optional(),
   postcode: text(16).optional(),
   country: z.string().length(2),
-  giftNote: text(STORE.giftNoteMaxLength).optional()
+  giftNote: longText(STORE.giftNoteMaxLength).optional()
 }).refine(
   order => (DELIVERY_ZONES[order.zone].countries as readonly string[]).includes(order.country),
   { path: ['country'], message: 'Choose a country in this delivery area' }
+).refine(
+  // An empty state has its own message below.
+  ({ zone, region }) => zone !== 'lagos' || !region || /^lagos( state)?$/i.test(region),
+  { path: ['zone'], message: 'Choose Rest of Nigeria for addresses outside Lagos State' }
 ).superRefine((order, context) => {
   for (const { name, message } of missingAddressParts(order)) {
     context.addIssue({ code: 'custom', path: [name], message })

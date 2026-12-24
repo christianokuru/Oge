@@ -35,7 +35,7 @@ export function priceBag(bag: Bag, rows: ProductRow[]): Quote {
     // Lines that differ only by engraving draw on the same stock, first line first.
     const left = stockLeft.get(product.id)!
     stockLeft.set(product.id, Math.max(0, left - quantity))
-    lines.push(priceLine(product, quantity, left, product.engravable ? engraving : undefined))
+    lines.push(priceLine(product, quantity, left, engraving))
   }
 
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0)
@@ -50,12 +50,13 @@ export function priceBag(bag: Bag, rows: ProductRow[]): Quote {
     total: subtotal + giftBox + delivery,
     lines,
     missing: [...missing],
-    purchasable: missing.size === 0 && lines.every(line => line.available >= line.quantity)
+    purchasable: missing.size === 0 && lines.every(line => line.available >= line.quantity && !line.engravingUnavailable)
   }
 }
 
 function priceLine(product: ProductRow, quantity: number, stock: number, engraving?: string): PricedLine {
-  const engravingPrice = engraving ? STORE.engravingPrice : 0
+  const engravingUnavailable = !!engraving && !product.engravable
+  const engravingPrice = engraving && product.engravable ? STORE.engravingPrice : 0
   return {
     slug: product.slug,
     quantity,
@@ -68,6 +69,7 @@ function priceLine(product: ProductRow, quantity: number, stock: number, engravi
     field: product.field,
     unitPrice: product.price,
     engravingPrice,
+    engravingUnavailable,
     lineTotal: (product.price + engravingPrice) * quantity,
     available: Math.min(stock, STORE.maxPerLine)
   }

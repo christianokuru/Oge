@@ -6,20 +6,20 @@ import order from '../../server/api/orders/[token].get'
 import claimOrder from '../../server/api/orders/[token]/claim.post'
 import subscribe from '../../server/api/subscribe.post'
 import stripeWebhook from '../../server/api/webhooks/stripe.post'
+import product from '../../server/api/products/[slug].get'
 import media from '../../server/routes/media/[...path].get'
 import { requireAdmin } from '../../server/utils/auth'
 import { adminRoutes } from './admin'
+import { afterResponse, onError, settle } from './plugins'
 
 const ORIGIN = 'http://localhost:3000'
 
 const app = createApp({
   onRequest: (event) => {
-    event.waitUntil = () => {}
+    event.waitUntil = settle
   },
-  onAfterResponse: async (event) => {
-    const database = await event.context.database
-    await database?.$client.end()
-  }
+  onError,
+  onAfterResponse: afterResponse
 })
 
 const route = (handler: EventHandler) => handler
@@ -29,6 +29,7 @@ const router = createRouter()
   .post('/api/checkout', route(checkout))
   .get('/api/orders/:token', route(order))
   .post('/api/orders/:token/claim', route(claimOrder))
+  .get('/api/products/:slug', route(product))
   .post('/api/subscribe', route(subscribe))
   .post('/api/webhooks/stripe', route(stripeWebhook))
   .get('/api/admin-only', eventHandler(async event => (await requireAdmin(event)).role))

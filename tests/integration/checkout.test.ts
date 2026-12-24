@@ -30,6 +30,7 @@ beforeEach(async () => {
 afterEach(() => {
   config.public.storeOpen = true
   config.stripeSecretKey = 'sk_test_local'
+  vi.unstubAllEnvs()
 })
 afterAll(() => database.$client.end())
 
@@ -86,4 +87,13 @@ it('refuses orders while the store is closed or Stripe is not set up', async () 
   config.stripeSecretKey = ''
   expect((await post('/api/checkout', bag)).status).toBe(503)
   expect(stripeFetch).not.toHaveBeenCalled()
+})
+
+it('refuses live orders while emails are not set up, because guests get their link by email', async () => {
+  vi.stubEnv('NODE_ENV', 'production')
+  expect((await post('/api/checkout', bag)).status).toBe(503)
+  Object.assign(config, { resendApiKey: 're_test', emailFrom: 'orders@example.com' })
+  const ready = await post('/api/checkout', bag)
+  Object.assign(config, { resendApiKey: '', emailFrom: '' })
+  expect(ready.status).toBe(200)
 })

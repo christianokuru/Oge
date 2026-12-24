@@ -4,6 +4,8 @@ import type { Database } from './utils/db'
 declare module 'h3' {
   interface H3EventContext {
     database?: Promise<Database>
+    /** Filled by `runInBackground`. */
+    background?: Promise<unknown>[]
     cloudflare?: {
       env: {
         HYPERDRIVE?: Hyperdrive
@@ -11,7 +13,8 @@ declare module 'h3' {
         DATABASE_URL?: string
         MEDIA?: R2Bucket
         CACHE?: KVNamespace
-        CHECKOUT_LIMIT?: RateLimit
+        FORM_LIMIT?: RateLimit
+        QUOTE_LIMIT?: RateLimit
       }
       context: { waitUntil(promise: Promise<unknown>): void }
     }

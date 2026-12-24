@@ -18,6 +18,16 @@ export async function useDatabase(event: H3Event): Promise<Database> {
   return event.context.database
 }
 
+/** Takes the connection off the event first, so a second call finds nothing to close. */
+export async function closeDatabase(event: H3Event) {
+  const opened = event.context.database
+  if (!opened) return
+  event.context.database = undefined
+  await Promise.allSettled(event.context.background ?? [])
+  const database = await opened.catch(() => undefined)
+  await database?.$client.end()
+}
+
 async function open(event: H3Event): Promise<Database> {
   const env = event.context.cloudflare?.env
   const url = env?.HYPERDRIVE?.connectionString ?? env?.DATABASE_URL ?? process.env.DATABASE_URL

@@ -1,6 +1,8 @@
 import type { H3Event } from 'h3'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { betterAuth } from 'better-auth/minimal'
+import { profileSchema } from '#shared/schemas/account'
 import * as schema from '../database/schema'
 import type { Database } from './db'
 
@@ -22,6 +24,16 @@ export function createAuth(database: Database, { siteUrl, secret }: AuthConfig) 
         role: { type: ['customer', 'admin'], defaultValue: 'customer', input: false }
       }
     },
+    hooks: {
+      before: createAuthMiddleware(async ({ path, body }) => {
+        if (path !== '/sign-up/email' && path !== '/update-user') return
+        const { error } = profileSchema.safeParse(body)
+        if (error) throw new APIError('BAD_REQUEST', { message: error.issues[0]!.message })
+      })
+    },
+    // Unexpected errors go to the Nitro error hook, which logs them without customer details.
+    onAPIError: { throw: true },
+    logger: { log: logWithoutValues },
     rateLimit: {
       enabled: !import.meta.dev,
       storage: 'database',
@@ -33,6 +45,10 @@ export function createAuth(database: Database, { siteUrl, secret }: AuthConfig) 
     },
     advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] } }
   })
+}
+
+function logWithoutValues(_level: string, message: string, ...details: unknown[]) {
+  console.error('Better Auth:', String(message).split('\nparams:')[0], ...details.map(describeError))
 }
 
 export async function useAuth(event: H3Event) {

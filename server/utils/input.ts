@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import type { ZodType, z } from 'zod'
+import { hasControlCharacters } from '#shared/schemas/text'
 
 /** Parses the JSON body. A 400 carries a readable message and one message per field in `data`. */
 export async function readInput<Schema extends ZodType>(event: H3Event, schema: Schema): Promise<z.output<Schema>> {
@@ -14,4 +15,11 @@ export async function readInput<Schema extends ZodType>(event: H3Event, schema: 
     message: result.error.issues[0]!.message,
     data: { fields }
   })
+}
+
+/** A slug or token from the address. */
+export function readParam(event: H3Event, name: string): string {
+  const value = getRouterParam(event, name) ?? ''
+  if (hasControlCharacters(value)) throw createError({ statusCode: 400, message: 'That address is not valid' })
+  return value
 }

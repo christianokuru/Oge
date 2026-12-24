@@ -45,6 +45,18 @@ describe('checkout form', () => {
 
   it('refuses a country outside the delivery zone', () => expect(failingFields({ country: 'GB' })).toContain('country'))
 
+  it('keeps the Lagos price for addresses in Lagos State', () => {
+    expect(failingFields({ city: 'Kano', region: 'Kano' })).toEqual(['zone'])
+    expect(failingFields({ zone: 'nigeria', city: 'Kano', region: 'Kano' })).toEqual([])
+    expect(failingFields({ region: ' lagos state ' })).toEqual([])
+  })
+
+  it('refuses control characters but keeps line breaks in the gift note', () => {
+    expect(failingFields({ recipient: 'Re\u0000view' })).toEqual(['recipient'])
+    expect(failingFields({ giftNote: 'Happy birthday\u0007' })).toEqual(['giftNote'])
+    expect(failingFields({ giftNote: 'Happy birthday\nLove, Ada' })).toEqual([])
+  })
+
   it('needs the address parts each country uses', () => {
     expect(failingFields({ region: '' })).toEqual(['region'])
     expect(failingFields({ zone: 'uk', country: 'GB', region: '' })).toEqual(['postcode'])

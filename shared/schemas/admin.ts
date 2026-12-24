@@ -1,7 +1,8 @@
 import { z } from 'zod'
 import { ORDER_STATUSES } from '../types/admin'
+import { longText, text } from './text'
 
-const required = (label: string, max: number) => z.string().trim().min(1, `Enter ${label}`).max(max, `Keep this under ${max} characters`)
+const required = (label: string, max: number) => text(max).min(1, `Enter ${label}`)
 const slug = z.string().trim().max(80).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use small letters, numbers and hyphens')
 
 /** Only files this site serves: the sample photos and admin uploads. */
@@ -11,7 +12,7 @@ export const idSchema = z.object({ id: z.uuid() })
 
 export const orderFilterSchema = z.object({
   status: z.enum(ORDER_STATUSES).optional(),
-  search: z.string().trim().max(120).optional(),
+  search: text(120).optional(),
   page: z.coerce.number().int().min(1).max(1000).default(1)
 })
 
@@ -33,7 +34,7 @@ export const productSchema = z.object({
   name: required('a name', 60),
   colour: required('a colour', 40),
   tagline: required('one line about it', 120),
-  story: required('the story', 2000),
+  story: longText(2000).min(1, 'Enter the story'),
   price: z.number('Enter a price').int().min(100, 'Enter a price').max(100_000_00),
   field: z.string().regex(/^#[0-9a-f]{6}$/i, 'Use a colour like #BFD3DC'),
   engravable: z.boolean(),

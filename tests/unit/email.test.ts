@@ -16,9 +16,9 @@ it('escapes customer text in HTML and keeps a plain version', () => {
   expect(email.text).toContain('See your order: http://localhost:3000/orders/abc')
 })
 
-it('logs the subject but never the address when no key is set', () => {
+it('logs the subject but never the address when no key is set', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-  sendEmails({} as never, [email])
+  await sendEmails({} as never, [email])
   expect(warn.mock.calls.flat().join(' ')).toContain('Your order')
   expect(warn.mock.calls.flat().join(' ')).not.toContain('ada@example.com')
 })

@@ -76,7 +76,10 @@ describe('payment', () => {
     Object.assign(config, { resendApiKey: '', emailFrom: '' })
 
     expect(resend).toHaveBeenCalledOnce()
-    expect(JSON.parse(resend.mock.calls[0]![1].body)[0]).toMatchObject({ to: 'ada@example.com' })
+    const [email] = JSON.parse(resend.mock.calls[0]![1].body)
+    expect(email.to).toBe('ada@example.com')
+    expect(email.text).toContain('Thank you. We have')
+    expect(email.text).toContain('going to Ada Obi')
     expect(response.status).toBe(200)
     expect(await statusOf(order.id)).toBe('paid')
   })

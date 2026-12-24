@@ -18,6 +18,8 @@ export interface PricedLine extends BagLine {
   unitPrice: number
   engravingPrice: number
   lineTotal: number
+  /** The product cannot take the engraving asked for, so the line cannot be bought as it is. */
+  engravingUnavailable: boolean
   /** How many can be bought now. Below `quantity` means the line cannot be filled. */
   available: number
 }

@@ -39,28 +39,33 @@ ${body}
   }
 }
 
-/** Sends after the response. Failures are logged without the address and never reach the caller. */
-export function sendEmails(event: H3Event, emails: Email[]) {
+export function emailIsSetUp(event: H3Event) {
   const { resendApiKey, emailFrom } = useRuntimeConfig(event)
-  if (!resendApiKey || !emailFrom) {
-    for (const { subject } of emails) console.warn('Email not sent, Resend is not set up:', subject)
-    return
-  }
-  event.waitUntil(deliver(emails, resendApiKey, emailFrom))
+  return !!resendApiKey && !!emailFrom
 }
 
-async function deliver(emails: Email[], apiKey: string, from: string) {
+/** Never throws. Failures are logged without the address, and the unsent emails are returned. */
+export async function sendEmails(event: H3Event, emails: Email[]): Promise<Email[]> {
+  if (!emailIsSetUp(event)) {
+    for (const { subject } of emails) console.warn('Email not sent, Resend is not set up:', subject)
+    return emails
+  }
+  const { resendApiKey, emailFrom } = useRuntimeConfig(event)
+  const unsent: Email[] = []
   for (let start = 0; start < emails.length; start += BATCH_SIZE) {
     const batch = emails.slice(start, start + BATCH_SIZE)
     try {
       const response = await fetch('https://api.resend.com/emails/batch', {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(batch.map(email => ({ ...email, from })))
+        headers: { 'Authorization': `Bearer ${resendApiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(batch.map(email => ({ ...email, from: emailFrom })))
       })
-      if (!response.ok) console.error('Resend refused an email:', response.status, batch[0]!.subject)
+      if (response.ok) continue
+      console.error('Resend refused an email:', response.status, batch[0]!.subject)
     } catch {
       console.error('Resend could not be reached:', batch[0]!.subject)
     }
+    unsent.push(...batch)
   }
+  return unsent
 }
