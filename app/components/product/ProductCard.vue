@@ -7,26 +7,39 @@ defineProps<{ product: ProductSummary, sizes?: string, priority?: boolean }>()
 <template>
   <NuxtLink
     :to="`/${product.kind === 'watch' ? 'watches' : 'straps'}/${product.slug}`"
-    class="group block"
+    class="group @container flex h-full flex-col"
   >
     <div
-      class="overflow-hidden"
+      class="relative aspect-4/5 grow overflow-hidden"
       :style="{ backgroundColor: product.field }"
     >
       <ProductImage
         :image="product.image"
         :sizes="sizes"
         :priority="priority"
-        class="aspect-4/5 w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+        class="absolute inset-0 size-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
       />
     </div>
-    <div class="items-baseline justify-between gap-3 pt-3 md:flex">
-      <h3 class="display text-subhead">{{ product.name }} <span
-        v-if="product.kind === 'watch'"
-        class="text-mute"
-      >{{ product.colour }}</span></h3>
-      <p class="shrink-0 tabular-nums">{{ product.inStock ? formatMoney(product.price, product.currency) : 'Sold out' }}</p>
+    <div class="justify-between gap-6 pt-3 @xs:flex">
+      <div>
+        <h3 class="display text-subhead">
+          {{ product.name }}
+          <span
+            v-if="product.kind === 'watch'"
+            class="block text-mute @xs:inline"
+          >{{ product.colour }}</span>
+        </h3>
+        <p class="mt-1 hidden text-mute @xs:block">
+          {{ product.tagline }}
+        </p>
+      </div>
+      <p class="mt-1 shrink-0 tabular-nums @xs:text-right">
+        {{ formatMoney(product.price, product.currency) }}
+        <span
+          v-if="!product.inStock"
+          class="text-mute @xs:block"
+        >Sold out</span>
+      </p>
     </div>
-    <p class="mt-1 text-mute">{{ product.tagline }}</p>
   </NuxtLink>
 </template>

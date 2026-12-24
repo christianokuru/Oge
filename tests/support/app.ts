@@ -6,7 +6,9 @@ import order from '../../server/api/orders/[token].get'
 import claimOrder from '../../server/api/orders/[token]/claim.post'
 import subscribe from '../../server/api/subscribe.post'
 import stripeWebhook from '../../server/api/webhooks/stripe.post'
+import media from '../../server/routes/media/[...path].get'
 import { requireAdmin } from '../../server/utils/auth'
+import { adminRoutes } from './admin'
 
 const ORIGIN = 'http://localhost:3000'
 
@@ -21,7 +23,7 @@ const app = createApp({
 })
 
 const route = (handler: EventHandler) => handler
-app.use(createRouter()
+const router = createRouter()
   .use('/api/auth/**', route(authHandler))
   .get('/api/account/orders', route(accountOrders))
   .post('/api/checkout', route(checkout))
@@ -29,12 +31,16 @@ app.use(createRouter()
   .post('/api/orders/:token/claim', route(claimOrder))
   .post('/api/subscribe', route(subscribe))
   .post('/api/webhooks/stripe', route(stripeWebhook))
-  .get('/api/admin-only', eventHandler(async event => (await requireAdmin(event)).role)))
+  .get('/api/admin-only', eventHandler(async event => (await requireAdmin(event)).role))
+  .get('/media/**:path', route(media))
+for (const { method, path, handler } of adminRoutes) router[method](path, handler)
+app.use(router)
 
 const handle = toWebHandler(app)
 
-export function request(path: string, init: RequestInit = {}) {
-  return handle(new Request(ORIGIN + path, init))
+/** `context` stands in for what the Worker provides, such as the R2 binding. */
+export function request(path: string, init: RequestInit = {}, context: Record<string, unknown> = {}) {
+  return handle(new Request(ORIGIN + path, init), context)
 }
 
 export function post(path: string, body: unknown, headers: Record<string, string> = {}) {
