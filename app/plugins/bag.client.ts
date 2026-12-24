@@ -1,6 +1,6 @@
-/** Load the saved bag after hydration, and keep open tabs in step. */
+/** Load the saved bag once the page itself has hydrated, and keep open tabs in step. */
 export default defineNuxtPlugin((nuxtApp) => {
   const { restore } = useBag()
-  nuxtApp.hook('app:mounted', restore)
+  nuxtApp.hook('app:suspense:resolve', restore)
   window.addEventListener('storage', restore)
 })

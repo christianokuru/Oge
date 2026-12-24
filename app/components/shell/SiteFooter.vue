@@ -39,14 +39,16 @@ const { whatsapp } = useRuntimeConfig().public
         </ul>
       </nav>
     </div>
-    <p class="mt-14 px-gutter text-sm">
-      Ogè means time in Igbo and fashion in Yoruba. We are from Lagos.
-    </p>
-    <p
-      aria-hidden="true"
-      class="display -mb-[0.12em] px-gutter text-[78vw] md:text-[42vw] leading-[0.8]"
-    >
-      Ogè
-    </p>
+    <div class="mt-14 items-end justify-between px-gutter md:flex md:flex-row-reverse">
+      <p class="max-w-3xs md:pb-gutter md:text-right">
+        Ogè means time in Igbo and fashion in Yoruba. We are from Lagos.
+      </p>
+      <p
+        aria-hidden="true"
+        class="display mt-6 -mb-[0.12em] text-[78vw] leading-[0.8] md:text-[32vw]"
+      >
+        Ogè
+      </p>
+    </div>
   </footer>
 </template>

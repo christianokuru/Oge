@@ -22,7 +22,7 @@ const { email, state, message, subscribe } = useSubscribe()
         for="news-email"
         class="mt-4 block"
       >We write when there is a new watch. That is all.</label>
-      <div class="mt-3 flex border-b border-paper">
+      <div class="mt-3 flex border-b border-paper focus-within:border-b-2">
         <input
           id="news-email"
           v-model="email"

@@ -8,12 +8,13 @@ const open = defineModel<boolean>('open', { required: true })
     side="left"
     title="Menu"
     description="Site navigation"
-    :ui="{ content: 'max-w-full ring-0', header: 'min-h-15 border-b border-ink', description: 'sr-only', title: 'text-base font-medium' }"
+    :ui="{ content: 'max-w-full ring-0', header: 'min-h-15 border-b border-ink', description: 'sr-only', title: 'text-base font-medium', close: 'top-1 end-2 size-11' }"
   >
     <template #body>
       <nav
         aria-label="Menu"
         class="flex h-full flex-col justify-between gap-10"
+        @click="open = false"
       >
         <ul>
           <li

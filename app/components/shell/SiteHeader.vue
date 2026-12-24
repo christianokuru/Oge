@@ -37,16 +37,30 @@ watch(() => route.fullPath, () => {
 
       <NuxtLink
         to="/"
-        class="display px-3 text-[2.6rem] leading-none"
+        class="display flex min-h-11 items-center px-3 text-[2.6rem] leading-none"
         aria-label="Ogè, home"
       >Ogè</NuxtLink>
 
-      <NuxtLink
-        to="/bag"
-        class="-mr-2 flex min-h-11 items-center justify-self-end px-2 font-medium tabular-nums"
-      >
-        Bag<span v-if="count">&nbsp;({{ count }})</span>
-      </NuxtLink>
+      <div class="-mr-2 flex justify-self-end font-medium">
+        <NuxtLink
+          to="/account"
+          class="hidden min-h-11 items-center px-3 underline-offset-6 hover:underline lg:flex"
+          active-class="underline"
+        >
+          Account
+        </NuxtLink>
+        <NuxtLink
+          to="/bag"
+          class="relative flex min-h-11 items-center px-2 underline-offset-6 hover:underline"
+          :aria-label="count ? `Bag, ${count} ${count === 1 ? 'item' : 'items'}` : 'Bag'"
+        >
+          Bag
+          <span
+            v-if="count"
+            class="absolute top-1 left-full -ml-2 text-sm tabular-nums"
+          >{{ count }}</span>
+        </NuxtLink>
+      </div>
     </div>
     <ShellSiteMenu v-model:open="menuOpen" />
   </header>
