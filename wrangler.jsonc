@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": ".output/public", "binding": "ASSETS" },
-  "observability": { "enabled": true },
+  // Invocation logs would record order links, which are secrets. Errors are still logged.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "placement": { "mode": "smart" },
   "vars": {
     "NUXT_PUBLIC_SITE_URL": "https://oge.okuruchristian.workers.dev",
@@ -16,6 +17,7 @@
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "oge-media" }],
   "kv_namespaces": [{ "binding": "CACHE", "id": "a249035a6ba44c85abcdc48c3258f866" }],
   "ratelimits": [
-    { "name": "CHECKOUT_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } }
+    { "name": "FORM_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "QUOTE_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }
   ]
 }

@@ -9,7 +9,10 @@ const problems = computed(() => [
     .filter(line => line.available < line.quantity)
     .map(line => line.available
       ? `Only ${line.available} left of the ${productTitle(line)}.`
-      : `The ${productTitle(line)} has just sold out.`)
+      : `The ${productTitle(line)} has just sold out.`),
+  ...quote.lines
+    .filter(line => line.engravingUnavailable)
+    .map(line => `We cannot engrave the ${productTitle(line)}. Take it without engraving, or remove it.`)
 ])
 </script>
 

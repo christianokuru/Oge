@@ -1,6 +1,6 @@
 import type { R2Bucket } from '@cloudflare/workers-types'
+import { PHOTO_WIDTHS } from '#shared/utils/photo'
 
-export const PHOTO_WIDTHS = [480, 960, 1600] as const
 export const MAX_PHOTO_BYTES = 2_000_000
 
 export type Photo = Record<typeof PHOTO_WIDTHS[number], Uint8Array>

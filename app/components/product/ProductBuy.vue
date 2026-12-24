@@ -39,7 +39,7 @@ defineExpose({ button })
       <ProductEngraving
         v-if="product.engravable"
         v-model="engraving"
-        :slug="product.slug"
+        :front="product.image"
         :field="product.field"
         class="mb-5"
       />

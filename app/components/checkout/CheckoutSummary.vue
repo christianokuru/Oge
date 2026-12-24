@@ -87,7 +87,7 @@ const open = ref(false)
               {{ line.quantity }} at {{ formatMoney(line.unitPrice, quote.currency) }}
             </p>
             <p
-              v-if="line.engraving"
+              v-if="line.engraving && !line.engravingUnavailable"
               class="mt-1 text-mute"
             >
               Engraved “{{ line.engraving }}”, {{ formatMoney(line.engravingPrice, quote.currency) }}{{ line.quantity > 1 ? ' each' : '' }}

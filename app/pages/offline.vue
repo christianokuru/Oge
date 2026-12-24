@@ -2,7 +2,10 @@
 // The usual header and footer link to things that need a connection.
 definePageMeta({ layout: false })
 
-/** The service worker shows this page at the address the visitor asked for, so go back there. */
+/**
+ * The service worker shows this page at the address the visitor asked for, so go back there.
+ * Offline, scripts may not load. The empty href then reloads that address on its own.
+ */
 function retry() {
   const [visit] = performance.getEntriesByType('navigation')
   location.assign(visit?.name ?? '/')
@@ -21,11 +24,11 @@ useSeoMeta({ title: 'No connection', robots: 'noindex' })
     </h1>
     <div class="w-full max-w-sm text-lg md:self-end">
       <p>We could not reach the shop. Your bag is still saved on this device.</p>
-      <UButton
-        class="mt-6 w-full"
-        label="Try again"
-        @click="retry"
-      />
+      <a
+        href=""
+        class="mt-6 flex min-h-13 items-center justify-center bg-ink px-6 text-base font-medium text-paper"
+        @click.prevent="retry"
+      >Try again</a>
     </div>
   </main>
 </template>

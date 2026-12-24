@@ -15,7 +15,7 @@ const { watches } = defineProps<{ watches: ProductSummary[] }>()
         Two colours, and they get on well together.
       </p>
     </div>
-    <HomePhoto
+    <ScenePhoto
       base="/images/lagos/broad-street"
       alt="Broad Street in the business district of Lagos Island"
       sizes="(min-width: 768px) 50vw, 100vw"

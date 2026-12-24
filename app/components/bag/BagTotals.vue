@@ -56,7 +56,7 @@ const blocked = computed(() => quote?.purchasable === false)
       v-if="blocked"
       class="mt-4 text-alert"
     >
-      Something above has sold out or run low. Change it and you can check out.
+      Something above needs a change before you can check out.
     </p>
     <UButton
       :to="blocked ? undefined : '/checkout'"

@@ -8,12 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/imbue':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource-variable/schibsted-grotesk':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@nuxt/ui':
         specifier: ^4.13.3
         version: 4.13.3(32859a77411f9ad957e77d9ff2bf8d4b)
@@ -958,12 +952,6 @@ packages:
     resolution: {integrity: sha512-M/rz+q5wlYp4F/lb7fb6Z+BdHu8A7NDOU6EBX+JZx62VlvQkYs2l3kCM/AyyNd1pu8BEwWMgTfwC6K78FmTJGw==}
     peerDependencies:
       vue: '>=3.3.0'
-
-  '@fontsource-variable/imbue@5.3.1':
-    resolution: {integrity: sha512-sfHpmhFfqpE/fN+A+IReSXkaKQDx9MgT2cyjJjjLmanxnQLweaLqT5FFwOrcUP527WWF4JYGvezBku6khyCHzg==}
-
-  '@fontsource-variable/schibsted-grotesk@5.3.1':
-    resolution: {integrity: sha512-DGwLap+tg8ssTRMU7ih/qbg9HKKWTe9AXGTbrJS9ikk/6YWUpSSiWPhTK0DpaQoTAuMlPoJEmn9RKP7fioBgSQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -6554,10 +6542,6 @@ snapshots:
       '@floating-ui/dom': 1.8.1
       '@floating-ui/utils': 0.2.13
       vue: 3.5.48(typescript@5.9.3)
-
-  '@fontsource-variable/imbue@5.3.1': {}
-
-  '@fontsource-variable/schibsted-grotesk@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

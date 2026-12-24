@@ -8,7 +8,7 @@ const { line, priced, missing } = defineProps<{
   missing: boolean
   pending: boolean
 }>()
-const emit = defineEmits<{ quantity: [value: number], remove: [name: string] }>()
+const emit = defineEmits<{ quantity: [value: number], remove: [name: string], plain: [] }>()
 
 const title = computed(() => priced ? productTitle(priced) : 'That item')
 /** Judged against the bag, not the quote, so the warning goes as soon as the quantity is right. */
@@ -52,11 +52,25 @@ const most = computed(() => priced?.available ?? STORE.maxPerLine)
           </p>
         </div>
         <p
-          v-if="line.engraving"
+          v-if="line.engraving && !priced.engravingUnavailable"
           class="mt-1 wrap-break-word text-mute"
         >
           Engraved “{{ line.engraving }}”, {{ formatMoney(priced.engravingPrice, STORE.currency) }}
         </p>
+        <div
+          v-if="priced.engravingUnavailable"
+          role="alert"
+          class="mt-2 text-alert"
+        >
+          We cannot engrave this one with “{{ line.engraving }}”.
+          <button
+            type="button"
+            class="min-h-11 font-medium underline underline-offset-4"
+            @click="emit('plain')"
+          >
+            Take it without engraving
+          </button>
+        </div>
         <div
           v-if="isShort"
           role="alert"

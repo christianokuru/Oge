@@ -8,7 +8,7 @@ const { image, sizes = '100vw', priority = false } = defineProps<{
   priority?: boolean
 }>()
 
-const srcset = computed(() => [480, 960, 1600].map(width => `${image.base}-${width}.webp ${width}w`).join(', '))
+const srcset = computed(() => PHOTO_WIDTHS.map(width => `${image.base}-${width}.webp ${width}w`).join(', '))
 </script>
 
 <template>

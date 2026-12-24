@@ -30,7 +30,7 @@ const watch = ref(watches[0]!)
         />
       </div>
       <div class="mt-10 grid grid-cols-[2fr_3fr] items-end gap-5 lg:order-1 lg:mt-0 lg:grid-cols-1">
-        <HomePhoto
+        <ScenePhoto
           base="/images/lagos/balogun"
           alt="Balogun Market on Lagos Island"
           sizes="(min-width: 1024px) 25vw, 40vw"

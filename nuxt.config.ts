@@ -3,8 +3,9 @@ import { securityHeaders } from './config/security-headers'
 
 // Public pages change only when the shop is edited. A new build must not reuse HTML that
 // points at the previous build's scripts, so the cache is grouped by build.
+// `swr` stays off because Nitro would serve a page of any age to the first visitor after a quiet spell.
 const cachedPage = {
-  cache: { swr: true, maxAge: 300, staleMaxAge: 3600, group: `pages-${Date.now().toString(36)}` }
+  cache: { swr: false, maxAge: 300, group: `pages-${Date.now().toString(36)}` }
 }
 const privatePage = { headers: { 'Cache-Control': 'private, no-store' } }
 

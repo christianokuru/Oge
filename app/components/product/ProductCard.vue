@@ -6,7 +6,7 @@ defineProps<{ product: ProductSummary, sizes?: string, priority?: boolean }>()
 
 <template>
   <NuxtLink
-    :to="`/${product.kind === 'watch' ? 'watches' : 'straps'}/${product.slug}`"
+    :to="productPath(product)"
     class="group @container flex h-full flex-col"
   >
     <div

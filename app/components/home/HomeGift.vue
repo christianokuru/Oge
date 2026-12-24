@@ -7,7 +7,7 @@ const { lagos, nigeria } = DELIVERY_ZONES
 const costs = [
   { label: `${watch.name} in ${watch.colour}`, price: watch.price },
   { label: `Engraving, up to ${STORE.engravingMaxLength} characters`, price: STORE.engravingPrice },
-  { label: 'Gift box and handwritten note', price: STORE.giftBoxPrice },
+  { label: 'Gift box, with your note inside', price: STORE.giftBoxPrice },
   { label: `Delivery in Lagos, ${lagos.estimate}`, price: lagos.price }
 ]
 const total = costs.reduce((sum, cost) => sum + cost.price, 0)
@@ -18,7 +18,7 @@ const total = costs.reduce((sum, cost) => sum + cost.price, 0)
     class="mt-section"
     :style="fieldStyle(watch)"
   >
-    <HomePhoto
+    <ScenePhoto
       base="/images/editorial/still-gift"
       :widths="[640, 1280, 1920]"
       :alt="`${watch.name} in ${watch.colour}, ready to give`"

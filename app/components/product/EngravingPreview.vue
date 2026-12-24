@@ -1,8 +1,13 @@
 <script setup lang="ts">
-const { slug, text } = defineProps<{ slug: string, text: string, sizes?: string }>()
+import type { ProductImage } from '#shared/types/product'
+
+const { front, text } = defineProps<{ front: ProductImage, text: string, sizes?: string }>()
+
+/** Rendered watches have a blank caseback beside the front photo. Uploaded ones borrow this. */
+const PLAIN_CASEBACK = '/images/products/marina-salt/back-blank'
 
 const image = computed(() => ({
-  base: `/images/products/${slug}/back-blank`,
+  base: front.base.startsWith('/images/products/') ? front.base.replace(/front$/, 'back-blank') : PLAIN_CASEBACK,
   alt: text ? `Caseback engraved with ${text}` : 'Caseback, not engraved'
 }))
 

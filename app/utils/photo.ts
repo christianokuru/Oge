@@ -1,4 +1,3 @@
-const WIDTHS = [480, 960, 1600]
 const QUALITY = 0.82
 
 /** A photo problem the person can fix, as opposed to a failed upload. */
@@ -13,7 +12,7 @@ export async function preparePhoto(file: File, field: string): Promise<FormData>
     throw new PhotoError('That file is not a photo this browser can open.')
   })
   const form = new FormData()
-  for (const width of WIDTHS) form.append(String(width), await resize(source, width, field))
+  for (const width of PHOTO_WIDTHS) form.append(String(width), await resize(source, width, field))
   source.close()
   return form
 }

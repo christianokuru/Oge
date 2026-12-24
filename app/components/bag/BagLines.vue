@@ -2,7 +2,7 @@
 import type { BagLine, Quote } from '#shared/types/order'
 
 const { quote } = defineProps<{ quote: Quote | null, pending: boolean }>()
-const { lines, ready, setQuantity, remove } = useBag()
+const { lines, ready, add, setQuantity, remove } = useBag()
 
 const rows = computed(() => lines.value.map(line => ({
   line,
@@ -24,6 +24,11 @@ function removeLine(line: BagLine, name: string) {
     actions: [{ label: 'Put it back', variant: 'link', size: 'xl', class: 'px-0 underline underline-offset-4', onClick: putBack }]
   })
 }
+
+function dropEngraving(line: BagLine) {
+  remove(line)
+  add({ slug: line.slug, quantity: line.quantity })
+}
 </script>
 
 <template>
@@ -37,6 +42,7 @@ function removeLine(line: BagLine, name: string) {
         :missing="missing"
         :pending="pending"
         @quantity="setQuantity(line, $event)"
+        @plain="dropEngraving(line)"
         @remove="removeLine(line, $event)"
       />
     </template>

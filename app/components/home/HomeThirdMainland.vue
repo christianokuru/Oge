@@ -36,7 +36,7 @@ const watch = ref(watches[1] ?? watches[0]!)
         The watch joins two time zones. Set the main hands to where you are and the fourth hand to home,
         and you will never ring your mother at 3am again.
       </p>
-      <HomePhoto
+      <ScenePhoto
         base="/images/lagos/third-mainland"
         alt="Third Mainland Bridge crossing Lagos Lagoon"
         sizes="(min-width: 768px) 50vw, 100vw"

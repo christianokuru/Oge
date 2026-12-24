@@ -22,7 +22,7 @@ const canCut = computed(() => ENGRAVING_PATTERN.test(words.value))
       :style="fieldStyle(watch)"
     >
       <ProductEngravingPreview
-        :slug="watch.slug"
+        :front="watch.image"
         :text="canCut ? words : ''"
         sizes="(min-width: 768px) 70vw, 140vw"
         class="w-[140%] shrink-0"

@@ -1,4 +1,5 @@
-import { MAX_PHOTO_BYTES, PHOTO_WIDTHS, photoType, storePhoto, type Photo } from '../../services/admin-photos'
+import { PHOTO_WIDTHS } from '#shared/utils/photo'
+import { MAX_PHOTO_BYTES, photoType, storePhoto, type Photo } from '../../services/admin-photos'
 
 const MAX_BODY_BYTES = PHOTO_WIDTHS.length * MAX_PHOTO_BYTES + 10_000
 

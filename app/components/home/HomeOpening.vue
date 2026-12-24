@@ -9,7 +9,7 @@
         The Marina is the dressy one. At 7.5mm thin, it goes under a cuff and stays there.
       </p>
     </div>
-    <HomePhoto
+    <ScenePhoto
       base="/images/lagos/marina"
       alt="The Marina waterfront on Lagos Island"
       class="mt-10 aspect-4/5 w-full object-cover sm:aspect-3/2 lg:aspect-2/1"

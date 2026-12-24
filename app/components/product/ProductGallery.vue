@@ -39,7 +39,7 @@ const shot = (base: string) => base.slice(base.lastIndexOf('/') + 1)
         <slot v-if="index === 0" />
         <ProductEngravingPreview
           v-if="engraving && shot(image.base) === 'back'"
-          :slug="product.slug"
+          :front="product.image"
           :text="engraving"
           sizes="(min-width: 1024px) 60vw, 100vw"
           class="aspect-4/5 h-full"

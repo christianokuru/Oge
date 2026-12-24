@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{ slug: string, field: string }>()
+import type { ProductImage } from '#shared/types/product'
+
+defineProps<{ front: ProductImage, field: string }>()
 const engraving = defineModel<string>({ required: true })
 
 const wanted = ref(false)
@@ -46,7 +48,7 @@ async function focusWhenOpened() {
         :style="{ backgroundColor: field }"
       >
         <ProductEngravingPreview
-          :slug="slug"
+          :front="front"
           :text="visibleProblem ? '' : draft.trim()"
           sizes="28rem"
           class="top-1/2 mx-auto w-90 -translate-y-1/2"
