@@ -4,6 +4,7 @@ import type { ProductDetail } from '#shared/types/product'
 const { product } = defineProps<{ product: ProductDetail, engraving: string, total: string }>()
 const open = defineModel<boolean>('open', { required: true })
 const { count } = useBag()
+useBackToClose(open)
 
 /** The first strap in stock that is not the one already on the watch. */
 const strap = computed(() => {

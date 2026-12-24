@@ -15,6 +15,17 @@ function step(by: number) {
   scroller.value!.scrollBy({ left: by * scroller.value!.clientWidth })
 }
 
+/** The other photos wait for the first one, or for a sign that someone wants them. */
+const loadAll = ref(false)
+function loadOthers() {
+  loadAll.value = true
+}
+onMounted(() => {
+  if (document.readyState === 'complete') loadOthers()
+  else window.addEventListener('load', loadOthers, { once: true })
+})
+onUnmounted(() => window.removeEventListener('load', loadOthers))
+
 const shot = (base: string) => base.slice(base.lastIndexOf('/') + 1)
 </script>
 
@@ -22,12 +33,15 @@ const shot = (base: string) => base.slice(base.lastIndexOf('/') + 1)
   <section
     :aria-label="`Photos of ${product.name}`"
     class="flex h-full flex-col"
+    @pointerdown="loadOthers"
+    @focusin="loadOthers"
   >
     <ul
       ref="scroller"
       tabindex="0"
       aria-label="Photos, scroll sideways"
       class="flex min-h-0 flex-1 snap-x snap-mandatory scroll-smooth overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] focus-visible:-outline-offset-4"
+      :style="{ color: `var(--color-${product.fieldText})` }"
       @scroll.passive="updatePosition"
     >
       <li
@@ -45,10 +59,10 @@ const shot = (base: string) => base.slice(base.lastIndexOf('/') + 1)
           class="aspect-4/5 h-full"
         />
         <ProductImage
-          v-else
+          v-else-if="index === 0 || loadAll"
           :image="image"
           :priority="index === 0"
-          sizes="(min-width: 1024px) 60vw, 130vw"
+          :sizes="`(min-width: 1024px) 60vw, ${index === 0 ? 75 : 130}vw`"
           :class="{
             'watch-front': index === 0 && product.kind === 'watch',
             'left-[14%]': index === 0 && product.kind === 'strap',
@@ -89,13 +103,13 @@ const shot = (base: string) => base.slice(base.lastIndexOf('/') + 1)
 </template>
 
 <style scoped>
-/* Larger than its field and leaning, so the strap clears both words and runs off the page. */
+/* Leaning, so the case sits between the two words and both ends of the strap run off the field. */
 .watch-front {
   position: absolute;
-  height: 128%;
+  height: 120%;
   width: auto;
   max-width: none;
-  rotate: 20deg;
-  translate: 4% 0;
+  rotate: 28deg;
+  translate: 12% -2.5%;
 }
 </style>

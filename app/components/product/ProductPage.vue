@@ -64,7 +64,10 @@ function addToBag() {
       v-if="item.straps.length"
       :straps="item.straps"
     />
-    <ProductOthers :product="item" />
+    <ProductOthers
+      v-if="item.siblings.length"
+      :product="item"
+    />
     <ProductBuyBar
       v-if="item.inStock"
       :title="productTitle(item)"

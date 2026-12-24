@@ -7,6 +7,24 @@ const emit = defineEmits<{ submit: [], prefetch: [slug: string] }>()
 
 const button = useTemplateRef('button')
 defineExpose({ button })
+
+const form = useTemplateRef('form')
+const { ready } = useBag()
+
+// On a slow phone people tap before the app has loaded. Remember the tap, then act on it.
+if (import.meta.server) {
+  useHead({
+    script: [{ innerHTML: 'addEventListener(\'submit\',e=>{if(e.target.id==\'buy\'&&!e.defaultPrevented){e.preventDefault();e.target.dataset.tapped=\'\'}})' }]
+  })
+}
+async function replayTap() {
+  const early = form.value
+  if (!ready.value || early?.dataset.tapped === undefined) return
+  delete early.dataset.tapped
+  await nextTick()
+  early.requestSubmit()
+}
+onMounted(() => watch(ready, replayTap, { immediate: true }))
 </script>
 
 <template>
@@ -33,7 +51,8 @@ defineExpose({ button })
     <form
       v-if="product.inStock"
       id="buy"
-      class="mt-5"
+      ref="form"
+      class="group mt-5"
       @submit.prevent="emit('submit')"
     >
       <ProductEngraving
@@ -55,7 +74,8 @@ defineExpose({ button })
           block
           class="justify-between"
         >
-          <span>Add to bag</span>
+          <span class="group-data-tapped:hidden">Add to bag</span>
+          <span class="hidden group-data-tapped:inline">Adding to your bag</span>
           <span class="tabular-nums">{{ total }}</span>
         </UButton>
       </div>

@@ -9,9 +9,13 @@ const words = computed(() => [...product.name.split(' '), product.colour].slice(
 
 <template>
   <section
-    class="h-[clamp(24rem,calc(100svh-17rem),44rem)] overflow-hidden transition-colors duration-300 lg:h-[calc(100svh-6rem)] lg:min-h-150 lg:pr-[calc(var(--panel)+var(--spacing-gutter))]"
-    :style="fieldStyle(product)"
+    class="relative isolate h-[clamp(24rem,calc(100svh-17rem),44rem)] overflow-hidden lg:h-[calc(100svh-6rem)] lg:min-h-150 lg:pr-[calc(var(--panel)+var(--spacing-gutter))]"
   >
+    <div
+      class="absolute inset-x-0 top-0 -z-10 transition-colors duration-300"
+      :class="product.images.length > 1 ? 'bottom-11' : 'bottom-0'"
+      :style="{ backgroundColor: product.field }"
+    />
     <h1 class="sr-only">
       {{ productTitle(product) }}
     </h1>
@@ -22,7 +26,7 @@ const words = computed(() => [...product.name.split(' '), product.colour].slice(
     >
       <div
         aria-hidden="true"
-        class="display @container absolute inset-0 px-gutter pt-4"
+        class="display @container-[size] absolute inset-0 px-gutter pt-4"
       >
         <p
           class="first-word leading-[0.78]"
@@ -42,12 +46,12 @@ const words = computed(() => [...product.name.split(' '), product.colour].slice(
 </template>
 
 <style scoped>
-/* Longer names are set smaller, so the watch only ever covers the edge of a word. */
+/* Sized by the field and by the length of the word, to stop where the leaning watch begins. */
 .first-word {
-  font-size: min(30cqw, 40svh, 165cqw / var(--letters));
+  font-size: min(24cqh, 28cqw, 156cqw / var(--letters));
 }
 
 .second-word {
-  font-size: min(var(--text-title), 125cqw / var(--letters));
+  font-size: min(var(--text-title), 15cqh, 118cqw / var(--letters));
 }
 </style>

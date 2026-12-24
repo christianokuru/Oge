@@ -11,6 +11,9 @@ const image = computed(() => ({
   alt: text ? `Caseback engraved with ${text}` : 'Caseback, not engraved'
 }))
 
+/** Cutting through black steel shows the bright metal underneath. */
+const onBlackSteel = computed(() => front.base.includes('balogun-danfo'))
+
 /** Long words are cut smaller so 24 characters still fit inside the polished centre. */
 const LARGEST = 6.5
 const WIDEST_LINE = 105
@@ -26,7 +29,8 @@ const size = computed(() => Math.min(LARGEST, WIDEST_LINE / Math.max(text.length
     />
     <p
       aria-hidden="true"
-      class="absolute inset-0 flex items-center justify-center font-display font-medium whitespace-pre text-ink/85"
+      class="absolute inset-0 flex items-center justify-center font-display font-medium whitespace-pre"
+      :class="onBlackSteel ? 'text-paper/85' : 'text-ink/85'"
       :style="{ fontSize: `${size}cqw` }"
     >
       {{ text }}

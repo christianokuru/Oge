@@ -4,7 +4,7 @@ import type { ProductSummary } from '#shared/types/product'
 const { watch } = defineProps<{ watch: ProductSummary }>()
 
 const words = ref('Call your mother')
-const canCut = computed(() => ENGRAVING_PATTERN.test(words.value))
+const problem = computed(() => engravingProblem(words.value))
 </script>
 
 <template>
@@ -23,7 +23,7 @@ const canCut = computed(() => ENGRAVING_PATTERN.test(words.value))
     >
       <ProductEngravingPreview
         :front="watch.image"
-        :text="canCut ? words : ''"
+        :text="problem ? '' : words.trim()"
         sizes="(min-width: 768px) 70vw, 140vw"
         class="w-[140%] shrink-0"
       />
@@ -37,19 +37,18 @@ const canCut = computed(() => ENGRAVING_PATTERN.test(words.value))
         id="home-engraving"
         v-model="words"
         type="text"
-        :maxlength="STORE.engravingMaxLength"
         autocomplete="off"
-        :aria-invalid="!canCut"
+        :aria-invalid="Boolean(problem)"
         aria-describedby="home-engraving-help"
         class="display mt-1 h-14 w-full border-b-2 border-ink text-subhead tracking-normal"
       >
       <p
         id="home-engraving-help"
         class="mt-2 tabular-nums"
-        :class="canCut ? 'text-mute' : 'text-alert'"
+        :class="problem ? 'text-alert' : 'text-mute'"
         aria-live="polite"
       >
-        {{ canCut ? `${words.length} of ${STORE.engravingMaxLength} characters` : 'We can only cut letters, numbers and simple punctuation.' }}
+        {{ problem || `${words.trim().length} of ${STORE.engravingMaxLength} characters` }}
       </p>
       <NuxtLink
         to="/watches"

@@ -52,6 +52,15 @@ export function useBag() {
     save({ lines: lines.value.map(item => isSameLine(item, line) ? { ...item, quantity: capped } : item) })
   }
 
+  /** No words means no engraving. Lines that end up the same become one. */
+  function setEngraving(line: BagLine, words: string) {
+    const changed = { ...line, engraving: words || undefined }
+    if (isSameLine(line, changed)) return
+    const twin = lines.value.find(item => isSameLine(item, changed))
+    if (twin) changed.quantity = Math.min(line.quantity + twin.quantity, STORE.maxPerLine)
+    save({ lines: lines.value.filter(item => item !== twin).map(item => isSameLine(item, line) ? changed : item) })
+  }
+
   /** Returns a function that puts the line back where it was. */
   function remove(line: BagLine) {
     const index = lines.value.findIndex(item => isSameLine(item, line))
@@ -74,5 +83,5 @@ export function useBag() {
     ready.value = true
   }
 
-  return { lines, count, zone, giftBox, quoteInput, ready, add, setQuantity, remove, clear, restore }
+  return { lines, count, zone, giftBox, quoteInput, ready, add, setQuantity, setEngraving, remove, clear, restore }
 }

@@ -2,11 +2,17 @@
 import type { BagLine, Quote } from '#shared/types/order'
 
 const { quote } = defineProps<{ quote: Quote | null, pending: boolean }>()
-const { lines, ready, add, setQuantity, remove } = useBag()
+const { lines, ready, setQuantity, setEngraving, remove } = useBag()
+
+/** While changed words wait for a new quote, the row keeps the product it already knows. */
+function pricedFor(line: BagLine) {
+  const known = quote?.lines.find(item => item.slug === line.slug)
+  return quote?.lines.find(item => isSameLine(item, line)) ?? (known && { ...known, engravingUnavailable: false })
+}
 
 const rows = computed(() => lines.value.map(line => ({
   line,
-  priced: quote?.lines.find(item => isSameLine(item, line)),
+  priced: pricedFor(line),
   missing: quote?.missing.includes(line.slug) ?? false
 })))
 
@@ -24,25 +30,20 @@ function removeLine(line: BagLine, name: string) {
     actions: [{ label: 'Put it back', variant: 'link', size: 'xl', class: 'px-0 underline underline-offset-4', onClick: putBack }]
   })
 }
-
-function dropEngraving(line: BagLine) {
-  remove(line)
-  add({ slug: line.slug, quantity: line.quantity })
-}
 </script>
 
 <template>
   <ul>
     <template v-if="ready">
       <BagRow
-        v-for="{ line, priced, missing } in rows"
-        :key="`${line.slug}:${line.engraving ?? ''}`"
+        v-for="({ line, priced, missing }, index) in rows"
+        :key="`${line.slug}:${index}`"
         :line="line"
         :priced="priced"
         :missing="missing"
         :pending="pending"
         @quantity="setQuantity(line, $event)"
-        @plain="dropEngraving(line)"
+        @engraving="setEngraving(line, $event)"
         @remove="removeLine(line, $event)"
       />
     </template>

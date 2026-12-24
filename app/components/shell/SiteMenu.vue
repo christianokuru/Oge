@@ -1,5 +1,11 @@
 <script setup lang="ts">
 const open = defineModel<boolean>('open', { required: true })
+useBackToClose(open)
+
+/** Other links close the menu by changing the page. */
+function closeIfAlreadyHere(event: MouseEvent) {
+  if ((event.target as Element).closest('[aria-current]')) open.value = false
+}
 </script>
 
 <template>
@@ -14,7 +20,7 @@ const open = defineModel<boolean>('open', { required: true })
       <nav
         aria-label="Menu"
         class="flex h-full flex-col justify-between gap-10"
-        @click="open = false"
+        @click="closeIfAlreadyHere"
       >
         <ul>
           <li
