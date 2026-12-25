@@ -36,7 +36,7 @@ def round_case(spec, m):
     lathe("crystal", rounded(glass, 6, 10), crystal()).visible_shadow = False
     lugs(m, brushed(metal) if m["satin"] else bright)
     crown(r, (top + bottom) / 2 + 0.2, m["crown"], bright)
-    caseback(r - 1.6, bottom, bright, satin)
+    caseback(r - 1.6, bottom, metal)
 
 
 def rehaut(spec, dial_r, top):
@@ -85,8 +85,9 @@ def crown(x, z, size, material):
         part.location = (x - 0.5 + offset, 0, z)
 
 
-def caseback(radius, bottom, bright, satin):
+def caseback(radius, bottom, metal):
     """Polished centre inside a satin ring, engraved below the middle."""
+    bright, satin = polished(metal), brushed(metal, "radial")
     ring = [
         (radius + 0.9, bottom + 0.5),
         (radius + 0.4, bottom - 0.45),
@@ -97,14 +98,13 @@ def caseback(radius, bottom, bright, satin):
     lathe(
         "back", rounded([(radius - 2.3, bottom - 0.5), (radius - 2.5, bottom - 0.72), (0, bottom - 0.78)], 0.2), bright
     )
-    engrave(radius * 0.235, bottom - 0.785)
+    engrave(radius * 0.235, bottom - 0.785, metal)
 
 
-def engrave(size, z):
+def engrave(size, z, metal):
     """Sample engraving. Kept as one named object so a shot can leave the back blank."""
-    label = text(
-        "engraving", ENGRAVING, WORDMARK, size, (0, 0, z), paint("#2f2e2c", 0.6), extrude_by=0.006, spacing=1.05
-    )
+    ink = paint("#d8d2c6" if metal == "black" else "#2f2e2c", 0.6)  # cutting black steel shows bright metal
+    label = text("engraving", ENGRAVING, WORDMARK, size, (0, 0, z), ink, extrude_by=0.006, spacing=1.05)
     label.rotation_euler.y = pi
 
 
@@ -139,4 +139,4 @@ def tank_case(spec, m):
     extrude("crystal", pane, top - 0.5, top + 0.1, crystal(), bevel=0.3).visible_shadow = False
     crown(w / 2, (top - body) / 2, m["crown"], bright)
     extrude("back", rectangle(w - rail * 1.2, h - 2, 1.0), -body - 0.35, -body + 0.4, bright, bevel=0.25)
-    engrave(3.0, -body - 0.356)
+    engrave(3.0, -body - 0.356, metal)
