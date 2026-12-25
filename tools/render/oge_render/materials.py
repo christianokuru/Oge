@@ -167,12 +167,17 @@ def paint(colour, roughness=0.5):
     return n.material
 
 
+def sheen(n):
+    """How much the glass reflects. Upper faces only: from beneath, a tilted pane would act as a mirror."""
+    upper = n.math("SUBTRACT", 1.0, n.add("NewGeometry").outputs["Backfacing"])
+    return n.math("MULTIPLY", n.add("Fresnel", {"IOR": 1.62}).outputs[0], upper)
+
+
 def crystal():
     """Sapphire you can see: clear in the middle, reflecting more towards the edge."""
     n = Nodes("crystal")
-    fresnel = n.add("Fresnel", {"IOR": 1.62}).outputs[0]
     clear = n.add("BsdfTransparent", {"Color": (0.985, 0.992, 0.99, 1)}).outputs[0]
     shine = n.add("BsdfGlossy", {"Color": (0.86, 0.92, 1, 1), "Roughness": 0.012}).outputs[0]
-    glass = n.add("MixShader", {0: n.math("MULTIPLY", fresnel, 0.85), 1: clear, 2: shine})
+    glass = n.add("MixShader", {0: n.math("MULTIPLY", sheen(n), 0.85), 1: clear, 2: shine})
     n.tree.links.new(glass.outputs[0], n.tree.nodes["Material Output"].inputs[0])
     return n.material

@@ -30,14 +30,14 @@ def bulge(slug):
     return model["dome"] / model["dial"] if "dome" in model else 0
 
 
-def daylight_stage(size, samples, slug, window=True):
+def daylight_stage(size, samples, slug, view=OVERHEAD, window=True, power=2.7, sweep=((-62, 88, 0), 3.6)):
     """The studio lights again, but the metal reflects a real room and the glass a window."""
     studio.settings(*size, samples, fine=True)
     daylight.photographed_studio()
-    studio.softboxes(2.7)
-    studio.reflection_card(OVERHEAD, sweep=((-62, 88, 0), 3.6))
+    studio.softboxes(power)
+    studio.reflection_card(view, sweep=sweep)
     if window:
-        daylight.window(bulge(slug))
+        daylight.window(bulge(slug), view)
     daylight.fill()
 
 
@@ -48,7 +48,7 @@ def front(slug, size, samples, window=True):
         studio.shadow_catcher(-2)
     else:
         subject = watch(slug)
-        daylight_stage(size, samples, slug, window)
+        daylight_stage(size, samples, slug, window=window)
         studio.shadow_catcher(-LOOP_DROP - 8)
     framing.fit(framing.camera(OVERHEAD), [subject], 0.86)
 
@@ -61,7 +61,8 @@ def angle(slug, size, samples):
         cam = framing.camera(TABLE, roll=-24)
     else:
         subject = watch(slug, reach=9)
-        stage(size, samples, STANDING)
+        daylight_stage(size, samples, slug, STANDING)
+        daylight.glint("glint front", (155, -55, 230), 170, 1.6)
         studio.shadow_catcher(-framing.half_height(subject) - 0.3, up=(0, 1, 0))
         studio.area_light("kicker", (330, -60, -330), 110, 380, 0.9)
         cam = framing.camera(STANDING, up="Y")
@@ -70,7 +71,8 @@ def angle(slug, size, samples):
 
 def detail(slug, size, samples):
     watch(slug)
-    stage(size, samples, MACRO, power=2.3, sweep=((-160, -60, 0), 7))
+    daylight_stage(size, samples, slug, MACRO, power=2.3, sweep=((-160, -60, 0), 7))
+    daylight.glint("glint back", (-290, 440, 130), 220, 1.0)
     cam = framing.camera(MACRO, target=(1.5, 2.5, 0), roll=-14)
     framing.frame_height(cam, 34)
     cam.data.dof.use_dof = True
@@ -81,7 +83,7 @@ def detail(slug, size, samples):
 def back(slug, size, samples):
     subject = watch(slug, facing=-1)
     subject.rotation_euler.y = radians(180)
-    stage(size, samples, OVERHEAD)
+    daylight_stage(size, samples, slug, window=False)
     studio.shadow_catcher(-LOOP_DROP - 8)
     framing.fit(framing.camera(OVERHEAD), [subject], 0.86)
 

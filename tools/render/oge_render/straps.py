@@ -144,9 +144,10 @@ def strap(name, path, width, spec, thickness=(3.6, 2.2), taper=0.9, pointed=Fals
         for i in range(n)
     ]
     faces += [tuple(range(n)), tuple(range(len(verts) - n, len(verts)))]
-    skin = leather(spec, (width, path.length, taper)) if is_leather else canvas(spec, width)
-    body = add_mesh(name, verts, faces, skin, uvs=uvs)
     seam = stitches.LEATHER if is_leather else stitches.CANVAS
-    end = path.length - (width * 0.3 if pointed else 2)
+    end = path.length - (width * 0.3 if pointed else 0)
+    shape = (width, path.length, taper, stitches.last_hole(end, seam))
+    skin = leather(spec, shape) if is_leather else canvas(spec, width)
+    body = add_mesh(name, verts, faces, skin, uvs=uvs)
     stitches.stitching(name, path, spec["stitch"], seam, half_width, height, end)
     return body

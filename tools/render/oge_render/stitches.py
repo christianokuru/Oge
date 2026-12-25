@@ -12,13 +12,21 @@ CANVAS = dict(pitch=2.6, length=1.9, inset=0.82, depth=0.48, sunk=0.3, slant=0.0
 RINGS, SIDES, RADIUS = 40, 30, 0.235
 
 
+def last_hole(end, seam):
+    """Where the row stops, for a row that must fit before `end`."""
+    return FIRST + (end - FIRST - seam["length"]) // seam["pitch"] * seam["pitch"] + seam["length"]
+
+
 def stitching(name, path, colour, seam, half_width, height, end):
-    """A row along each edge. `half_width` and `height` give the strap's size at a distance."""
+    """A row along each edge, seen on the face and on the lining.
+
+    `half_width` and `height` give the strap's size at a distance.
+    """
     hand = random.Random(4)
     verts, faces = [], []
     s = FIRST
-    while s + seam["length"] < end:
-        for edge in (-1, 1):
+    while s + seam["length"] <= last_hole(end, seam) + 0.01:
+        for edge, face in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
             faces += _tube_faces(len(verts), RINGS, SIDES)
             slant = edge * seam["slant"] * hand.uniform(0.7, 1.3)
             lie, phase = hand.uniform(-0.03, 0.03), hand.uniform(0, 2 * pi)
@@ -27,7 +35,8 @@ def stitching(name, path, colour, seam, half_width, height, end):
                 at = s + seam["length"] * t
                 arch = sin(pi * t) ** 0.45
                 x = edge * seam["inset"] * half_width(at) + (t - 0.5) * slant + lie
-                lift = seam["depth"] * height(at) - seam["sunk"] + 0.44 * arch
+                depth = seam["depth"] if face > 0 else 0.5  # only the face has a groove
+                lift = face * (depth * height(at) - seam["sunk"] + 0.44 * arch)
                 verts += _ring(path, at, x, lift, 0.8 + 0.2 * arch, phase - 7 * t)
         s += seam["pitch"]
     add_mesh(f"{name} stitches", verts, faces, thread(colour))

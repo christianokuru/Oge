@@ -7,7 +7,7 @@ TILE = 34  # millimetres one copy of the leather scan covers
 
 
 def leather(spec, shape=None):
-    """Scanned grain and shine, tinted. `shape` is (width, length, taper) of a stitched strap."""
+    """Scanned grain and shine, tinted. `shape` is (width, length, taper, last hole) of a stitched strap."""
     n = Nodes(f"leather {spec['colour']}")
     uv = n.add("TexCoord").outputs["UV"]
     grain, relief, gloss = _scanned(n, uv)
@@ -41,7 +41,7 @@ def _scanned(n, uv):
     return colour, n.scan("leather-relief.jpg", at), n.scan("leather-gloss.jpg", at)
 
 
-def _worked(n, uv, width, length, taper):
+def _worked(n, uv, width, length, taper, last):
     """What the maker did: leather pulled down at each needle hole, and edges darkened."""
     seam = stitches.LEATHER
     x, y = n.add("SeparateXYZ", {"Vector": uv}).outputs[:2]
@@ -53,6 +53,7 @@ def _worked(n, uv, width, length, taper):
     near = n.math("MINIMUM", n.math("MINIMUM", *ends[:2]), ends[2])
     aside = n.math("MULTIPLY", n.math("SUBTRACT", share, seam["inset"]), half)
     hole = n.math("SQRT", n.math("ADD", n.math("POWER", near, 2), n.math("MULTIPLY", aside, aside)))
+    hole = n.math("ADD", hole, n.math("GREATER_THAN", y, last + 0.5))  # none past the end of the row
     pinch = n.remap(hole, 0, 1, 0.1, 1.0, smooth=True)
     dirt = n.remap(hole, 0.4, 1, 0.15, 0.6, smooth=True)
     return pinch, n.math("MULTIPLY", dirt, n.remap(share, 1, 0.42, 0.9, 1.0, smooth=True))

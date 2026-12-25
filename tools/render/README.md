@@ -18,16 +18,15 @@ $OGE_RENDER_WORK/.venv/bin/python fetch_scans.py $OGE_RENDER_WORK/scans
 
 ```sh
 python render.py --slug marina-salt --shot front --width 480 --samples 24   # quick look, seconds
-python render.py                                                            # everything, a couple of hours on 4 cores
+python render.py                                                            # everything, 5 hours or so on 4 cores
 python render_scenes.py                                                     # editorial stills
-python render.py --shot front --samples 200                                 # fronts for the shop, about 7 minutes each
 python export.py                                                            # PNG to WebP, into public/images
 python og.py                                                                # social card, after the fronts exist
 ```
 
 After replacing an image, raise `RENDER_VERSION` in `shared/utils/photo.ts`, or returning visitors keep the old one.
 
-The watch fronts use `daylight.py`: a photographed studio reflected in the metal and a window in the glass. Everything else still uses the plain softboxes in `studio.py`. The scanned leather, worn metal and twisted thread are shared, but the other shots on the site were rendered before they existed.
+Watches use `daylight.py`: a photographed studio reflected in the metal and a window in the glass. Loose straps, the live watch's hands and the editorial stills use the plain softboxes in `studio.py`.
 
 `face`, `hour`, `minute`, `second` and `glass` are the layers of the home page watch that tells the real time. They are rendered only when named: `--shot face hour minute second glass --slug marina-salt`.
 

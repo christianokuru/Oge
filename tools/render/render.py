@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--slug", nargs="*", default=[*WATCHES, *STRAPS])
     parser.add_argument("--shot", nargs="*", default=list(SHOTS))
     parser.add_argument("--width", type=int, default=1600)
-    parser.add_argument("--samples", type=int, default=96)
+    parser.add_argument("--samples", type=int, default=128)
     parser.add_argument("--out", type=Path, default=WORK / "png")
     args = parser.parse_args()
 

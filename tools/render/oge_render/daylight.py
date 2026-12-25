@@ -4,7 +4,7 @@ from math import radians
 
 import bpy
 
-from .materials import SCANS, Nodes
+from .materials import SCANS, Nodes, sheen
 from .studio import area_light, link_light
 
 FACETS = ("baton", "marker", "hour hand", "minute hand", "second hand", "hand cap")
@@ -38,8 +38,8 @@ def photographed_studio(strength=0.85, brightest=1.9, contrast=1.6):
     nodes["Background"].inputs[1].default_value = strength
 
 
-def window(bulge, alone=False):
-    """A soft window mirrored in the crystal near 10 o'clock.
+def window(bulge, view=(0, 0, 1), alone=False):
+    """A soft window mirrored in the crystal near 10 o'clock, for a camera looking along `view`.
 
     Drawn in the glass itself: a real pane would hide the softboxes from the markers and hands.
     `bulge` is the height of the glass over its radius. Flatter glass bends the view less, so the
@@ -52,11 +52,13 @@ def window(bulge, alone=False):
     reach = n.add("VectorMath", {0: mirrored, "Scale": n.math("DIVIDE", WINDOW_HEIGHT, rise)}, operation="SCALE")
     spot = n.add("VectorMath", {0: n.add("NewGeometry").outputs["Position"], 1: reach.outputs[0]}, operation="ADD")
     away = max(40, 30 + 700 * bulge)
-    inputs = {"Vector": spot.outputs[0], "Location": (-0.66 * away, 0.75 * away, 0), "Rotation": (0, 0, radians(-42))}
+    x, y = (-axis / view[2] * WINDOW_HEIGHT for axis in view[:2])
+    centre = (x - 0.66 * away, y + 0.75 * away, 0)
+    inputs = {"Vector": spot.outputs[0], "Location": centre, "Rotation": (0, 0, radians(-42))}
     pane = n.add("Mapping", {**inputs, "Scale": (*WINDOW_SIZE, 1)}, vector_type="TEXTURE").outputs[0]
     axes = n.add("SeparateXYZ", {"Vector": pane}).outputs
     fade = [n.remap(n.math("ABSOLUTE", axis), 0, 1, 0.5, 0.36, smooth=True) for axis in (axes[0], axes[1])]
-    shine = n.math("MULTIPLY", n.add("Fresnel", {"IOR": 1.62}).outputs[0], 1.45)
+    shine = n.math("MULTIPLY", sheen(n), 1.45)
     level = n.math("MULTIPLY", n.math("MULTIPLY", *fade), shine)
     output = n.tree.nodes["Material Output"].inputs[0]
     light = n.add("Emission", {"Strength": 1.0 if alone else level})
@@ -70,11 +72,13 @@ def window(bulge, alone=False):
 
 
 def fill():
-    """The photographed room lights nothing by itself, so one lamp above brings up dial and strap.
-
-    Markers and hands are too small to catch the softboxes; two low lamps reach their slopes alone.
-    """
+    """The photographed room lights nothing by itself, so one lamp above brings up dial and strap."""
     area_light("overhead", (-120, 160, 420), 260, 260, 1.0)
+    glint("glint left", (-330, 180, 230), 380, 1.6)
+    glint("glint right", (360, -200, 130), 260, 0.5)
+
+
+def glint(name, position, size, power):
+    """A lamp for markers and hands alone, whose slopes are too small to catch the softboxes."""
     facets = [obj for obj in bpy.data.objects if obj.name.startswith(FACETS)]
-    link_light(area_light("facets left", (-330, 180, 230), 380, 380, 1.6), facets, "INCLUDE")
-    link_light(area_light("facets right", (360, -200, 130), 260, 260, 0.5), facets, "INCLUDE")
+    link_light(area_light(name, position, size, size, power), facets, "INCLUDE")
