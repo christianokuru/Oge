@@ -23,6 +23,7 @@ const total = costs.reduce((sum, cost) => sum + cost.price, 0)
       :widths="[640, 1280, 1920]"
       :alt="`${watch.name} in ${watch.colour}, ready to give`"
       class="aspect-4/5 w-full object-cover sm:aspect-3/2 lg:aspect-21/9"
+      data-aos="fade-up"
     />
     <div class="px-gutter pb-14 md:pb-20">
       <h2
@@ -31,7 +32,10 @@ const total = costs.reduce((sum, cost) => sum + cost.price, 0)
       >
         Send one home
       </h2>
-      <div class="mt-10 grid gap-10 md:grid-cols-2">
+      <div
+        class="mt-10 grid gap-10 md:grid-cols-2"
+        data-aos="fade-up"
+      >
         <div class="max-w-md text-lg">
           <p>
             You are in Houston, or Leeds, or Dublin. They are in Surulere.

@@ -79,10 +79,16 @@ useSeoMeta({
     </ContentPlaceStory>
 
     <section class="px-gutter md:grid md:grid-cols-12 md:gap-8">
-      <h2 class="display text-title md:col-span-6">
+      <h2
+        class="display text-title md:col-span-6"
+        data-aos="fade-up"
+      >
         We are new
       </h2>
-      <div class="mt-6 max-w-xl text-lg md:col-span-6 md:mt-0">
+      <div
+        class="mt-6 max-w-xl text-lg md:col-span-6 md:mt-0"
+        data-aos="fade-up"
+      >
         <p>So there is no founding date on the dial and no story about a grandfather’s workshop. What we can offer is a {{ STORE.warrantyYears }}-year warranty and {{ STORE.returnDays }} days to send a watch back if you do not love it.</p>
         <UButton
           to="/watches"

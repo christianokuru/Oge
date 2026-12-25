@@ -83,6 +83,7 @@ useSeoMeta({
       <li
         v-for="(watch, index) in shown"
         :key="watch.id"
+        data-aos="fade-up"
       >
         <ProductCard
           :product="watch"

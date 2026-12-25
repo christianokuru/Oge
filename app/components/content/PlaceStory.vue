@@ -59,10 +59,16 @@ defineProps<{
           data-aos="fade-up"
         />
       </NuxtLink>
-      <h2 class="display mt-8 text-title lg:mt-2">
+      <h2
+        class="display mt-8 text-title lg:mt-2"
+        data-aos="fade-up"
+      >
         {{ place }}
       </h2>
-      <div class="mt-6 max-w-md text-lg">
+      <div
+        class="mt-6 max-w-md text-lg"
+        data-aos="fade-up"
+      >
         <slot />
         <NuxtLink
           v-if="watch"

@@ -49,6 +49,7 @@ function fit({ wrist: [smallest, largest] }: SizedWatch) {
         v-for="watch in WATCHES"
         :key="watch.name"
         :style="{ backgroundColor: watch.field }"
+        data-aos="fade-up"
       >
         <ContentWatchOnWrist
           :watch="watch"

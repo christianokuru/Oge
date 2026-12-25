@@ -4,7 +4,10 @@ const contact = useContact()
 
 <template>
   <footer class="mt-section overflow-hidden bg-ink text-paper">
-    <div class="grid grid-cols-2 gap-x-6 gap-y-12 px-gutter pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div
+      class="grid grid-cols-2 gap-x-6 gap-y-12 px-gutter pt-14 md:grid-cols-[1.4fr_1fr_1fr]"
+      data-aos="fade-up"
+    >
       <ShellNewsForm class="col-span-2 md:col-span-1" />
       <nav aria-label="Shop">
         <ul>
@@ -39,7 +42,10 @@ const contact = useContact()
         </ul>
       </nav>
     </div>
-    <div class="mt-14 items-end justify-between px-gutter md:flex md:flex-row-reverse">
+    <div
+      class="mt-14 items-end justify-between px-gutter md:flex md:flex-row-reverse"
+      data-aos="fade-up"
+    >
       <p class="max-w-3xs md:pb-gutter md:text-right">
         Ogè means time in Igbo and fashion in Yoruba. We are from Lagos.
       </p>

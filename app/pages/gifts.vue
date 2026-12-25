@@ -34,7 +34,10 @@ useSeoMeta({
       id="watches"
       class="scroll-mt-15 px-gutter py-section"
     >
-      <h2 class="display text-title">
+      <h2
+        class="display text-title"
+        data-aos="fade-up"
+      >
         Who is it for?
       </h2>
       <div
@@ -106,10 +109,13 @@ useSeoMeta({
     />
 
     <section class="grid gap-10 px-gutter pt-section md:grid-cols-2 md:gap-16">
-      <h2 class="display text-title">
+      <h2
+        class="display text-title"
+        data-aos="fade-up"
+      >
         They are not in Lagos?
       </h2>
-      <div>
+      <div data-aos="fade-up">
         <ContentDeliveryTable />
         <UButton
           to="/watches"

@@ -18,7 +18,10 @@ const { straps } = defineProps<{ straps: ProductSummary[] }>()
         class="aspect-2/5 w-1/4 object-cover"
       />
     </div>
-    <div class="md:col-span-5 md:self-end">
+    <div
+      class="md:col-span-5 md:self-end"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         Change the strap
       </h2>

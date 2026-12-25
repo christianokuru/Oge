@@ -23,6 +23,7 @@ defineProps<{ product: ProductDetail }>()
         v-for="(sibling, index) in product.siblings"
         :key="sibling.id"
         :class="{ 'md:mt-24': index % 2 }"
+        data-aos="fade-up"
       >
         <ProductCard
           :product="sibling"

@@ -22,7 +22,10 @@ const bottom = computed(() => CENTRE.y + wrist.value / 2)
 </script>
 
 <template>
-  <section class="mt-section px-gutter">
+  <section
+    class="mt-section px-gutter"
+    data-aos="fade-up"
+  >
     <h2 class="display text-heading">
       On your wrist
     </h2>

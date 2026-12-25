@@ -15,13 +15,20 @@ const chosen = ref(IDEAS[0]!)
         :text="chosen"
         sizes="(min-width: 768px) 58vw, 110vw"
         class="w-[110vw] shrink-0 md:w-[58vw]"
+        data-aos="fade-up"
       />
     </div>
     <div class="relative bg-ink px-gutter pb-14 pt-6 md:col-span-7 md:py-24">
-      <h2 class="max-w-sm text-lg">
+      <h2
+        class="max-w-sm text-lg"
+        data-aos="fade-up"
+      >
         {{ STORE.engravingMaxLength }} characters is more than you think. Tap one to see it on the watch.
       </h2>
-      <ul class="mt-8">
+      <ul
+        class="mt-8"
+        data-aos="fade-up"
+      >
         <li
           v-for="idea in IDEAS"
           :key="idea"
@@ -38,7 +45,10 @@ const chosen = ref(IDEAS[0]!)
           </button>
         </li>
       </ul>
-      <p class="max-w-md border-t border-paper/30 pt-6">
+      <p
+        class="max-w-md border-t border-paper/30 pt-6"
+        data-aos="fade-up"
+      >
         Check the spelling twice. We cut exactly what you type, and an engraved watch can only come back if it is faulty.
       </p>
     </div>

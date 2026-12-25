@@ -86,12 +86,19 @@
 }
 
 /* Our own styles for the `aos` library, which marks the body once it runs. See useReveal.ts. */
-body[data-aos-easing] [data-aos="fade-up"] {
-  transition: opacity 700ms ease-out, transform 700ms ease-out;
+@media screen {
+  body[data-aos-easing] [data-aos="fade-up"] {
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
 
-  &:not(.aos-animate) {
-    opacity: 0;
-    transform: translateY(2rem);
+    &:not(.aos-animate) {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+
+  /* In a list, every second item follows the one before it. */
+  body[data-aos-easing] li[data-aos]:nth-child(even) {
+    transition-delay: 120ms;
   }
 }
 

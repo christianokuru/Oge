@@ -17,6 +17,7 @@ const total = computed(() =>
       alt="Three Ogè watches side by side"
       sizes="(min-width: 1024px) 50vw, 100vw"
       class="h-full w-full object-cover"
+      data-aos="fade-up"
     />
     <div
       class="px-gutter py-12 lg:py-20"

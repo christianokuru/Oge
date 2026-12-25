@@ -4,11 +4,17 @@ const zones = Object.values(DELIVERY_ZONES)
 
 <template>
   <section class="mt-section grid gap-x-10 gap-y-8 px-gutter md:grid-cols-12">
-    <h2 class="display text-title md:col-span-5">
+    <h2
+      class="display text-title md:col-span-5"
+      data-aos="fade-up"
+    >
       Before you buy
     </h2>
     <div class="md:col-span-7">
-      <table class="w-full border-t border-ink text-left">
+      <table
+        class="w-full border-t border-ink text-left"
+        data-aos="fade-up"
+      >
         <caption class="sr-only">
           Delivery time and cost
         </caption>
@@ -41,7 +47,10 @@ const zones = Object.values(DELIVERY_ZONES)
           </tr>
         </tbody>
       </table>
-      <div class="mt-10 space-y-6">
+      <div
+        class="mt-10 space-y-6"
+        data-aos="fade-up"
+      >
         <p class="display text-heading leading-none">
           <NuxtLink
             to="/help/delivery"

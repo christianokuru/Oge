@@ -23,6 +23,7 @@ const problem = computed(() => engravingProblem(words.value))
     <div
       class="flex aspect-5/4 items-center justify-center overflow-hidden md:order-first md:row-span-2 md:aspect-square"
       :style="fieldStyle(watch)"
+      data-aos="fade-up"
     >
       <ProductEngravingPreview
         :front="watch.image"
@@ -31,7 +32,10 @@ const problem = computed(() => engravingProblem(words.value))
         class="w-[140%] shrink-0"
       />
     </div>
-    <div class="px-gutter md:self-start lg:px-20">
+    <div
+      class="px-gutter md:self-start lg:px-20"
+      data-aos="fade-up"
+    >
       <label
         for="home-engraving"
         class="block font-medium"

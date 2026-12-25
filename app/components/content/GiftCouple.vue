@@ -12,6 +12,7 @@ defineProps<{ watch: ProductSummary }>()
       alt="Two Broad Street watches, one ivory and one oxblood"
       sizes="(min-width: 1024px) 66vw, 100vw"
       class="w-full lg:col-span-8"
+      data-aos="fade-up"
     />
     <div
       class="px-gutter pt-4 pb-12 lg:col-span-4 lg:py-16 lg:pl-8"

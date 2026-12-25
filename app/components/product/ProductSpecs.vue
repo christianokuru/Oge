@@ -5,7 +5,10 @@ defineProps<{ specs: ProductSpec[] }>()
 </script>
 
 <template>
-  <section class="mt-section px-gutter">
+  <section
+    class="mt-section px-gutter"
+    data-aos="fade-up"
+  >
     <h2 class="display text-heading">
       The facts
     </h2>

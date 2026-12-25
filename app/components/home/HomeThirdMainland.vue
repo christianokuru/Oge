@@ -7,7 +7,10 @@ const watch = ref(watches[1] ?? watches[0]!)
 
 <template>
   <section class="mt-section grid md:grid-cols-12">
-    <h2 class="display px-gutter text-hero md:col-span-12">
+    <h2
+      class="display px-gutter text-hero md:col-span-12"
+      data-aos="fade-up"
+    >
       Third <span class="block">Mainland</span>
     </h2>
     <div
@@ -20,7 +23,10 @@ const watch = ref(watches[1] ?? watches[0]!)
         class="relative -mt-[17vw] w-full md:-mt-[9vw]"
         data-aos="fade-up"
       />
-      <div class="px-gutter pb-gutter">
+      <div
+        class="px-gutter pb-gutter"
+        data-aos="fade-up"
+      >
         <HomeColourPicker
           v-model="watch"
           :watches="watches"
@@ -32,7 +38,10 @@ const watch = ref(watches[1] ?? watches[0]!)
       </div>
     </div>
     <div class="flex flex-col justify-end gap-8 pt-10 md:col-span-6 md:pt-gutter">
-      <p class="max-w-md px-gutter text-lg">
+      <p
+        class="max-w-md px-gutter text-lg"
+        data-aos="fade-up"
+      >
         The bridge is nearly twelve kilometres long and joins the mainland to the island.
         The watch joins two time zones. Set the main hands to where you are and the fourth hand to home,
         and you will never ring your mother at 3am again.

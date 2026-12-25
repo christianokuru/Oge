@@ -32,6 +32,7 @@ const { watches } = defineProps<{ watches: ProductSummary[] }>()
       class="group"
       :class="index ? 'col-span-5 mt-[16vw] md:mt-[10vw]' : 'col-span-7'"
       :style="fieldStyle(watch)"
+      data-aos="fade-up"
     >
       <ProductImage
         :image="watch.image"

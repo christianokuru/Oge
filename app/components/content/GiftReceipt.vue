@@ -36,11 +36,17 @@ const total = computed(() => steps.value.reduce((sum, step) => sum + step.price,
     class="px-gutter py-14 md:grid md:grid-cols-12 md:gap-8 md:py-24"
     :style="fieldStyle(watch)"
   >
-    <h2 class="display text-title md:col-span-5">
+    <h2
+      class="display text-title md:col-span-5"
+      data-aos="fade-up"
+    >
       How it works, and what it costs
     </h2>
     <div class="mt-10 md:col-span-7 md:mt-0">
-      <ol class="border-t border-current">
+      <ol
+        class="border-t border-current"
+        data-aos="fade-up"
+      >
         <li
           v-for="step in steps"
           :key="step.title"
@@ -59,7 +65,10 @@ const total = computed(() => steps.value.reduce((sum, step) => sum + step.price,
           </p>
         </li>
       </ol>
-      <p class="flex items-end justify-between gap-6 pt-6">
+      <p
+        class="flex items-end justify-between gap-6 pt-6"
+        data-aos="fade-up"
+      >
         <span class="pb-1 text-lg">In their hands for</span>
         <strong class="display text-title">{{ money(total) }}</strong>
       </p>

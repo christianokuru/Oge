@@ -22,6 +22,7 @@ useSeoMeta({
       <li
         v-for="(strap, index) in straps"
         :key="strap.id"
+        data-aos="fade-up"
       >
         <ProductCard
           :product="strap"

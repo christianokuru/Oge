@@ -22,6 +22,7 @@ defineProps<{ straps: ProductSummary[] }>()
         v-for="strap in straps"
         :key="strap.id"
         class="flex w-[62vw] shrink-0 snap-start flex-col md:w-auto"
+        data-aos="fade-up"
       >
         <NuxtLink
           :to="productPath(strap)"
