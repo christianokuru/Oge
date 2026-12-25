@@ -26,6 +26,7 @@ defineProps<{
         :alt="alt"
         sizes="(min-width: 1024px) 66vw, 100vw"
         class="aspect-4/5 w-full bg-wash object-cover md:aspect-3/2 lg:aspect-5/4"
+        data-aos="fade-up"
       />
       <figcaption class="max-w-[54vw] pl-gutter pt-2 text-sm text-mute lg:max-w-none">
         {{ caption }} Photo by
@@ -55,6 +56,7 @@ defineProps<{
         <ProductImage
           :image="watch.image"
           sizes="(min-width: 1024px) 26vw, 52vw"
+          data-aos="fade-up"
         />
       </NuxtLink>
       <h2 class="display mt-8 text-title lg:mt-2">

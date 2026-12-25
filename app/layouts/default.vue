@@ -1,3 +1,8 @@
+<script setup lang="ts">
+useSmoothScroll()
+useReveal()
+</script>
+
 <template>
   <div class="flex min-h-dvh flex-col">
     <a

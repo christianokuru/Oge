@@ -6,7 +6,10 @@ const { straps } = defineProps<{ straps: ProductSummary[] }>()
 
 <template>
   <section class="mt-section grid gap-x-10 gap-y-8 px-gutter md:grid-cols-12">
-    <div class="-mx-gutter flex items-center overflow-hidden bg-wash md:col-span-7 md:mr-0">
+    <div
+      class="-mx-gutter flex items-center overflow-hidden bg-wash md:col-span-7 md:mr-0"
+      data-aos="fade-up"
+    >
       <ProductImage
         v-for="strap in straps"
         :key="strap.id"

@@ -1,6 +1,9 @@
 <template>
   <section class="mt-section">
-    <div class="grid gap-6 px-gutter md:grid-cols-12 md:items-end">
+    <div
+      class="grid gap-6 px-gutter md:grid-cols-12 md:items-end"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title md:col-span-8">
         Four watches, four parts of town
       </h2>
@@ -13,6 +16,7 @@
       base="/images/lagos/marina"
       alt="The Marina waterfront on Lagos Island"
       class="mt-10 aspect-4/5 w-full object-cover sm:aspect-3/2 lg:aspect-2/1"
+      data-aos="fade-up"
     />
   </section>
 </template>

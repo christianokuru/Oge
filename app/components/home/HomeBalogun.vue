@@ -18,6 +18,7 @@ const watch = ref(watches[0]!)
         :image="watch.image"
         sizes="(min-width: 1024px) 44vw, (min-width: 768px) 70vw, 110vw"
         class="relative -mx-[9vw] -mt-[14vw] w-[110vw] max-w-none md:mx-auto md:-mt-[18vw] md:w-[70vw] lg:order-2 lg:-mt-[20vw] lg:w-[44vw]"
+        data-aos="fade-up"
       />
       <div class="lg:order-3">
         <HomeColourPicker

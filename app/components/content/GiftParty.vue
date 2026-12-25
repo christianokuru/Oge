@@ -18,7 +18,10 @@ const total = computed(() =>
       sizes="(min-width: 1024px) 50vw, 100vw"
       class="h-full w-full object-cover"
     />
-    <div class="px-gutter py-12 lg:py-20">
+    <div
+      class="px-gutter py-12 lg:py-20"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         One for each groomsman
       </h2>

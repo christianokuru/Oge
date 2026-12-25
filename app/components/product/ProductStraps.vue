@@ -6,7 +6,10 @@ defineProps<{ straps: ProductSummary[] }>()
 
 <template>
   <section class="mt-section">
-    <div class="px-gutter md:flex md:items-end md:justify-between md:gap-8">
+    <div
+      class="px-gutter md:flex md:items-end md:justify-between md:gap-8"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         Change the strap
       </h2>

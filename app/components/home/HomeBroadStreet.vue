@@ -6,7 +6,10 @@ const { watches } = defineProps<{ watches: ProductSummary[] }>()
 
 <template>
   <section class="mt-section grid grid-cols-12 items-start">
-    <div class="col-span-12 px-gutter md:col-span-6 md:self-end md:pb-10">
+    <div
+      class="col-span-12 px-gutter md:col-span-6 md:self-end md:pb-10"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         Broad Street
       </h2>
@@ -20,6 +23,7 @@ const { watches } = defineProps<{ watches: ProductSummary[] }>()
       alt="Broad Street in the business district of Lagos Island"
       sizes="(min-width: 768px) 50vw, 100vw"
       class="col-span-12 mt-8 aspect-3/2 w-full object-cover md:col-span-6 md:mt-0"
+      data-aos="fade-up"
     />
     <NuxtLink
       v-for="(watch, index) in watches.toReversed()"

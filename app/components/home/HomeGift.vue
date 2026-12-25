@@ -25,7 +25,10 @@ const total = costs.reduce((sum, cost) => sum + cost.price, 0)
       class="aspect-4/5 w-full object-cover sm:aspect-3/2 lg:aspect-21/9"
     />
     <div class="px-gutter pb-14 md:pb-20">
-      <h2 class="display pt-10 text-hero">
+      <h2
+        class="display pt-10 text-hero"
+        data-aos="fade-up"
+      >
         Send one home
       </h2>
       <div class="mt-10 grid gap-10 md:grid-cols-2">

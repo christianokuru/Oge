@@ -19,8 +19,12 @@ const heading = hasPlace
       :alt="`${product.name}, Lagos`"
       sizes="(min-width: 1024px) 65vw, 100vw"
       class="aspect-4/5 w-full bg-wash object-cover sm:aspect-3/2"
+      data-aos="fade-up"
     />
-    <div class="px-gutter">
+    <div
+      class="px-gutter"
+      data-aos="fade-up"
+    >
       <h2
         class="display text-title"
         :class="{ 'mt-6': hasPlace }"

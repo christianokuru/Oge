@@ -9,7 +9,10 @@ defineProps<{ product: ProductDetail }>()
     class="mt-section px-gutter"
     :class="{ 'md:grid md:grid-cols-2 md:gap-x-6': product.siblings.length === 1 }"
   >
-    <h2 class="display text-title">
+    <h2
+      class="display text-title"
+      data-aos="fade-up"
+    >
       {{ product.kind === 'watch' ? `${product.name}, another way` : 'Other straps' }}
     </h2>
     <ul

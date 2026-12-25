@@ -18,6 +18,7 @@ const watch = ref(watches[1] ?? watches[0]!)
         :image="watch.image"
         sizes="(min-width: 768px) 50vw, 86vw"
         class="relative -mt-[17vw] w-full md:-mt-[9vw]"
+        data-aos="fade-up"
       />
       <div class="px-gutter pb-gutter">
         <HomeColourPicker
@@ -41,6 +42,7 @@ const watch = ref(watches[1] ?? watches[0]!)
         alt="Third Mainland Bridge crossing Lagos Lagoon"
         sizes="(min-width: 768px) 50vw, 100vw"
         class="aspect-3/2 w-[86vw] object-cover md:w-full"
+        data-aos="fade-up"
       />
     </div>
   </section>

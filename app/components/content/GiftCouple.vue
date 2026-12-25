@@ -13,7 +13,10 @@ defineProps<{ watch: ProductSummary }>()
       sizes="(min-width: 1024px) 66vw, 100vw"
       class="w-full lg:col-span-8"
     />
-    <div class="px-gutter pt-4 pb-12 lg:col-span-4 lg:py-16 lg:pl-8">
+    <div
+      class="px-gutter pt-4 pb-12 lg:col-span-4 lg:py-16 lg:pl-8"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         Two people, one date
       </h2>

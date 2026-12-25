@@ -5,7 +5,7 @@ defineProps<{ who: string, why: string, watch: ProductSummary, sizes: string }>(
 </script>
 
 <template>
-  <article>
+  <article data-aos="fade-up">
     <h3 class="display text-heading">
       {{ who }}
     </h3>

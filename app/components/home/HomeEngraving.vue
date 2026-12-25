@@ -9,7 +9,10 @@ const problem = computed(() => engravingProblem(words.value))
 
 <template>
   <section class="mt-section grid gap-y-8 md:grid-cols-2">
-    <div class="px-gutter md:self-end lg:px-20">
+    <div
+      class="px-gutter md:self-end lg:px-20"
+      data-aos="fade-up"
+    >
       <h2 class="display text-title">
         Say it on the back
       </h2>

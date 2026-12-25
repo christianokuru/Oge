@@ -62,7 +62,7 @@ The **minute track**: a row of fine ticks with every fifth one longer, as printe
 
 ## Motion
 
-One entrance on the home hero. Otherwise only feedback on a user's action. Respect reduced motion.
+One entrance on the home hero. Below it, photos and story text rise a little the first time they come into view (`data-aos="fade-up"`). Never prices, forms, tables or buy buttons. The mouse wheel is eased in the shop, not in checkout or admin. Otherwise only feedback on a user's action. Respect reduced motion.
 
 ## References (Dribbble)
 
