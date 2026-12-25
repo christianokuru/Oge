@@ -24,24 +24,31 @@ def stage(size, samples, view, power=2.7, **card):
     studio.reflection_card(view, **card)
 
 
-def daylight_stage(size, samples, model):
+def bulge(slug):
+    """How far the glass domes, over its radius."""
+    model = MODELS[WATCHES[slug]["model"]]
+    return model["dome"] / model["dial"] if "dome" in model else 0
+
+
+def daylight_stage(size, samples, slug, window=True):
     """The studio lights again, but the metal reflects a real room and the glass a window."""
     studio.settings(*size, samples, fine=True)
     daylight.photographed_studio()
     studio.softboxes(2.7)
     studio.reflection_card(OVERHEAD, sweep=((-62, 88, 0), 3.6))
-    daylight.window(model["dome"] / model["dial"] if "dome" in model else 0)
+    if window:
+        daylight.window(bulge(slug))
     daylight.fill()
 
 
-def front(slug, size, samples):
+def front(slug, size, samples, window=True):
     if slug in STRAPS:
         subject = loose_strap(slug)
         stage(size, samples, OVERHEAD, power=2.3, spread=230)
         studio.shadow_catcher(-2)
     else:
         subject = watch(slug)
-        daylight_stage(size, samples, MODELS[WATCHES[slug]["model"]])
+        daylight_stage(size, samples, slug, window)
         studio.shadow_catcher(-LOOP_DROP - 8)
     framing.fit(framing.camera(OVERHEAD), [subject], 0.86)
 
@@ -90,11 +97,21 @@ def back_blank(slug, size, samples):
 
 
 def face(slug, size, samples):
-    """The front with its hands taken off, for a watch that tells the real time."""
-    front(slug, size, samples)
+    """The front without hands or window, for a watch that tells the real time."""
+    front(slug, size, samples, window=False)
     for obj in bpy.data.objects:
         if obj.name.startswith(HANDS):
             obj.hide_render = True
+
+
+def glass(slug, size, samples):
+    """The window alone, to lie over the hands."""
+    subject = watch(slug)
+    studio.settings(*size, samples)
+    daylight.window(bulge(slug), alone=True)
+    for obj in subject.children:
+        obj.hide_render = obj.name != "crystal"
+    framing.fit(framing.camera(OVERHEAD), [subject], 0.86)
 
 
 def hand(*parts):
@@ -102,7 +119,7 @@ def hand(*parts):
 
     def shot(slug, size, samples):
         watch(slug)
-        stage((size[0], size[0]), samples, OVERHEAD)
+        stage((size[0], size[0]), samples, OVERHEAD)  # brighter than daylight: hands must read at any angle
         framing.frame_height(framing.camera(OVERHEAD), MODELS[WATCHES[slug]["model"]]["dial"] * 2)
         for obj in bpy.data.objects:
             obj.visible_camera = obj.name.startswith(parts)
@@ -118,6 +135,7 @@ SHOTS = {"front": front, "angle": angle, "detail": detail, "back": back, "back-b
 # Layers of a watch that tells the real time. Rendered only when asked for by name.
 LAYERS = {
     "face": face,
+    "glass": glass,
     "hour": hand("hour hand"),
     "minute": hand("minute hand", "hand cap"),
     "second": hand("second hand", "hand cap"),

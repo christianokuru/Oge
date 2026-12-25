@@ -66,19 +66,29 @@ onBeforeUnmount(() => clearTimeout(timer))
       priority
       class="size-full"
     />
+    <!-- The early clock has already moved the hands when Vue arrives, so their angles differ on purpose. -->
     <div class="hands">
       <img
         v-for="(lap, hand) in HANDS"
         :key="hand"
-        :src="`${folder}${hand}-640.webp`"
+        :src="photoUrl(`${folder}${hand}`, 640)"
         alt=""
         width="640"
         height="640"
         class="hand"
+        data-allow-mismatch="style"
         :class="{ ticks: ticking }"
         :style="{ rotate: angle(lap) }"
       >
     </div>
+    <!-- The window reflected in the glass stays put while the hands pass beneath it. -->
+    <img
+      :src="photoUrl(`${folder}glass`, 640)"
+      alt=""
+      width="640"
+      height="800"
+      class="pointer-events-none absolute inset-0 size-full"
+    >
   </div>
   <ProductImage
     v-else

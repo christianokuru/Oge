@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 PRODUCT_WIDTHS = {480: 78, 960: 80, 1600: 80}  # width: quality
-HAND_WIDTHS = {640: 84}
+LAYER_WIDTHS = {640: 84}
 SCENE_WIDTHS = {640: 74, 1280: 76, 1920: 78}
 SHADOW = 0.72
 

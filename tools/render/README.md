@@ -29,7 +29,7 @@ After replacing an image, raise `RENDER_VERSION` in `shared/utils/photo.ts`, or 
 
 The watch fronts use `daylight.py`: a photographed studio reflected in the metal and a window in the glass. Everything else still uses the plain softboxes in `studio.py`. The scanned leather, worn metal and twisted thread are shared, but the other shots on the site were rendered before they existed.
 
-`face`, `hour`, `minute` and `second` are the layers of the home page watch that tells the real time. They are rendered only when named: `--shot face hour minute second --slug marina-salt`.
+`face`, `hour`, `minute`, `second` and `glass` are the layers of the home page watch that tells the real time. They are rendered only when named: `--shot face hour minute second glass --slug marina-salt`.
 
 `back-blank` renders only the patch under the engraving, so render `back` at the same width first.
 

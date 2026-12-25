@@ -10,6 +10,7 @@ from .studio import area_light, link_light
 FACETS = ("baton", "marker", "hour hand", "minute hand", "second hand", "hand cap")
 WINDOW_HEIGHT = 176
 WINDOW_SIZE = (58, 150)
+VEIL = 2.7  # a browser lays layers over each other in sRGB, so added light needs this much more cover
 
 
 def photographed_studio(strength=0.85, brightest=1.9, contrast=1.6):
@@ -37,12 +38,13 @@ def photographed_studio(strength=0.85, brightest=1.9, contrast=1.6):
     nodes["Background"].inputs[1].default_value = strength
 
 
-def window(bulge):
+def window(bulge, alone=False):
     """A soft window mirrored in the crystal near 10 o'clock.
 
     Drawn in the glass itself: a real pane would hide the softboxes from the markers and hands.
     `bulge` is the height of the glass over its radius. Flatter glass bends the view less, so the
-    window moves closer to stay in sight.
+    window moves closer to stay in sight. `alone` keeps the window and drops the rest of the glass,
+    as a see-through layer to lay over moving hands.
     """
     n = Nodes.of(bpy.data.objects["crystal"].data.materials[0])
     mirrored = n.add("TexCoord").outputs["Reflection"]
@@ -55,9 +57,14 @@ def window(bulge):
     axes = n.add("SeparateXYZ", {"Vector": pane}).outputs
     fade = [n.remap(n.math("ABSOLUTE", axis), 0, 1, 0.5, 0.36, smooth=True) for axis in (axes[0], axes[1])]
     shine = n.math("MULTIPLY", n.add("Fresnel", {"IOR": 1.62}).outputs[0], 1.45)
-    light = n.add("Emission", {"Strength": n.math("MULTIPLY", n.math("MULTIPLY", *fade), shine)})
-    light.inputs["Color"].default_value = (0.95, 0.98, 1, 1)
+    level = n.math("MULTIPLY", n.math("MULTIPLY", *fade), shine)
     output = n.tree.nodes["Material Output"].inputs[0]
+    light = n.add("Emission", {"Strength": 1.0 if alone else level})
+    light.inputs["Color"].default_value = (0.95, 0.98, 1, 1)
+    if alone:
+        veil = {0: n.math("MULTIPLY", level, VEIL), 1: n.add("BsdfTransparent").outputs[0], 2: light.outputs[0]}
+        n.tree.links.new(n.add("MixShader", veil).outputs[0], output)
+        return
     glass = output.links[0].from_socket
     n.tree.links.new(n.add("AddShader", {0: glass, 1: light.outputs[0]}).outputs[0], output)
 
