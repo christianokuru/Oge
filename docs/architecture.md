@@ -8,7 +8,7 @@ Browser / PWA
 Cloudflare Worker (Nuxt + server routes)
      |-- Hyperdrive --> Neon Postgres
      |-- R2 ----------> photos uploaded in the admin
-     |-- KV ----------> short-lived cache for catalogue pages
+     |-- KV ----------> catalogue pages and product data, kept for a day
      |-- Stripe ------> hosted checkout and webhooks
      '-- Resend ------> order emails
 ```
@@ -38,7 +38,7 @@ Calls go one way: `api -> services`. There is no repository layer: Drizzle is al
 
 - `pg` through Hyperdrive, not the Neon serverless driver, with the `nodejs_compat` flag
 - One connection per request, opened on first use and closed after the response
-- One Hyperdrive binding with **query caching disabled**. Stock, orders and sessions must be fresh, and catalogue pages are cached as HTML instead, which is faster than caching the query
+- One Hyperdrive binding with **query caching disabled**. Stock, orders and sessions must be fresh, and catalogue pages and product data are cached in KV for a day instead, so browsing does not wake the database. Checkout always reads stock and prices from the database
 
 ### Core tables
 

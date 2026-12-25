@@ -1,11 +1,12 @@
 import { pwa } from './config/pwa'
 import { securityHeaders } from './config/security-headers'
 
-// Public pages change only when the shop is edited. A new build must not reuse HTML that
-// points at the previous build's scripts, so the cache is grouped by build.
+// Kept for a day so that visitors do not keep the database awake. An edit made in admin can
+// take that long to show, or shows at once after a deploy: the cache is grouped by build, which
+// also stops a new build reusing HTML that points at the previous build's scripts.
 // `swr` stays off because Nitro would serve a page of any age to the first visitor after a quiet spell.
-const cachedPage = {
-  cache: { swr: false, maxAge: 300, group: `pages-${Date.now().toString(36)}` }
+const cachedForADay = {
+  cache: { swr: false, maxAge: 60 * 60 * 24, group: `pages-${Date.now().toString(36)}` }
 }
 const privatePage = { headers: { 'Cache-Control': 'private, no-store' } }
 
@@ -14,13 +15,15 @@ export default defineNuxtConfig({
 
   $production: {
     routeRules: {
-      '/': cachedPage,
-      '/watches/**': cachedPage,
-      '/straps/**': cachedPage,
-      '/gifts': cachedPage,
-      '/about': cachedPage,
-      '/help/**': cachedPage,
-      '/legal/**': cachedPage
+      '/': cachedForADay,
+      '/watches/**': cachedForADay,
+      '/straps/**': cachedForADay,
+      '/gifts': cachedForADay,
+      '/about': cachedForADay,
+      '/help/**': cachedForADay,
+      '/legal/**': cachedForADay,
+      '/api/products/**': cachedForADay,
+      '/sitemap.xml': cachedForADay
     },
     nitro: {
       storage: { cache: { driver: 'cloudflare-kv-binding', binding: 'CACHE' } }
