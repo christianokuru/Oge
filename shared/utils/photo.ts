@@ -2,7 +2,7 @@
 export const PHOTO_WIDTHS = [480, 960, 1600] as const
 
 /** Raise this after rendering again. Browsers keep our photos for a month and would show the old ones. */
-const RENDER_VERSION = 3
+const RENDER_VERSION = 4
 
 /** Uploaded photos need no version: each upload gets a name of its own. */
 export function photoUrl(base: string, width: number) {
